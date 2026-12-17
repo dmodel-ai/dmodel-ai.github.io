@@ -1,0 +1,147 @@
+/* Light and dark themes, as on the home page: a warm off-white page in light, the home page's dark palette in dark.
+   The switch sets data-theme on <html> (theme.js); with none set, the system setting decides. */
+:root { --bg: #f9f8f4; --fg: #1a1a1a; --dim: #777; --soft: #444; --accent: #2b6e2b; --rule: #333; --claim-bg: #f2f8f2;
+  --muted-bg: #fdfcf9; --muted-border: #d8d8d8; --toc-bg: rgba(249, 248, 244, 0.95); --fig-bg: transparent;
+  --fig-blend: multiply; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b0f0c; --fg: #e8e8e8; --dim: #9a9a9a;
+  --soft: #b8b8b8; --accent: hsl(120, 44%, 72%); --rule: #b0b0b0; --claim-bg: hsl(120, 30%, 13%); --muted-bg: #181c19;
+  --muted-border: #2a2f2b; --toc-bg: rgba(11, 15, 12, 0.95); --fig-bg: #f4f3ef; --fig-blend: normal; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0b0f0c; --fg: #e8e8e8; --dim: #9a9a9a; --soft: #b8b8b8; --accent: hsl(120, 44%, 72%);
+  --rule: #b0b0b0; --claim-bg: hsl(120, 30%, 13%); --muted-bg: #181c19; --muted-border: #2a2f2b;
+  --toc-bg: rgba(11, 15, 12, 0.95); --fig-bg: #f4f3ef; --fig-blend: normal; color-scheme: dark; }
+html { background-color: var(--bg); color: var(--fg); }
+a, a:visited { color: var(--fg); }
+hr { background-color: var(--fg); }
+/* figures multiply onto the light page, so their white backgrounds take its colour; in dark they sit on a light card */
+figure img { mix-blend-mode: var(--fig-blend); background: var(--fig-bg); border-radius: 4px; }
+#TOC { background-color: var(--toc-bg); border-color: var(--muted-border); }
+#TOC a { color: var(--soft); }
+#TOC a:hover { color: var(--fg); }
+#TOC .toc-section-number { color: var(--dim); }
+/* the switch in the page's top-right corner, as on the home page */
+.theme-toggle { position: fixed; top: 16px; right: 16px; z-index: 1001; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--muted-border); border-radius: 999px; background: var(--muted-bg); color: var(--fg);
+  font-family: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.theme-toggle:hover { border-color: var(--rule); }
+/* The PDF's colours and boxes: dmodel green (#2B6E2B) for citations, cross-references, the code link, d_model and the
+   two boxes, as hyperref draws them. */
+.accent { color: var(--accent); }
+.center { text-align: center; }
+.citation, a[href="https://github.com/dmodel-ai/loopmask_circuits"] { color: var(--accent); }
+a[href^="#fig:"], a[href^="#sec:"], a[href^="#alg:"], a[href^="#step-"] { color: var(--accent); }
+.gh { width: 1em; height: 1em; vertical-align: -0.125em; fill: currentColor; }
+.claimbox { margin: 1.4em 0; padding: 0.7em 1em; border-left: 3px solid var(--accent); border-radius: 2px; background: var(--claim-bg);
+  font-size: 1.2em; font-weight: bold; }
+.namebox { margin: 1.4em 0; padding: 0.7em 1em; border: 1px solid var(--accent); border-radius: 3px;
+  text-align: center; font-size: 1.2em; }
+.claimbox p, .namebox p { margin: 0; }
+.claimbox, .namebox { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }   /* the interactive's sans */
+/* "Figure N:" before each caption, matching the text's figure numbers */
+body { counter-reset: figure; }
+figure { counter-increment: figure; }
+figcaption::before { content: "Figure " counter(figure) ": "; font-weight: bold; }
+/* One width for everything: a 630px column (a little under the site's 54em figure width) in 18px text, and figures,
+   captions, the abstract and the game fill it. Captions are plain blocks (sidenote.css makes them flex rows, which splits a caption
+   at each bold run). */
+body { max-width: 630px; font-size: 18px; line-height: 1.3; }   /* line spacing a touch above the default (~1.15) */
+@media (max-width: 600px) { body { font-size: 16px; } }
+figure { width: 100%; margin-left: 0; margin-right: 0; }
+figure img { width: 100%; }
+figcaption { display: block; width: 100%; margin: 0.6em 0 2em; text-align: left; }
+div.abstract { margin: 2em 0; font-size: 100%; }   /* main-text size (pandoc.css: 85%) */
+.codelink { margin: 1.6em 0 0; text-align: center; }
+header { margin-bottom: 1.5em; }   /* the contents sit closer under the code link (pandoc.css: 4em) */
+#toc-title { margin-top: 0; }
+/* The interactive part, boxed off from the post and centred on the column, its heading in the game's own type */
+.interactive { box-sizing: border-box; width: min(720px, calc(100vw - 24px));   /* a little wider than the 630px column */
+  margin: 3em 0 3.5em calc((100% - min(720px, calc(100vw - 24px))) / 2); padding: 28px 32px 36px; border: 1px solid var(--rule);
+  border-radius: 4px; }
+.interactive h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin-top: 0; }
+/* References: space between entries (the hanging indent is pandoc's own) */
+#refs div.csl-entry { margin-bottom: 0.8em; }
+/* "Contents" always readable: the box stays solid and toc-styles.css's fade (0.2, 0.9 at the top of the page, 1 on
+   hover) moves to the list of entries */
+#TOC { opacity: 1 !important; }
+#TOC > ul { opacity: 0.2; transition: opacity 0.2s ease; }
+body.at-top #TOC > ul { opacity: 0.9; }
+#TOC:hover > ul { opacity: 1; }
+/* A little more room between contents entries (toc-styles.css: 6px), subsections included */
+#TOC li { margin-bottom: 10px; }
+#TOC li > ul { margin-top: 10px; }
+/* Inline code (the digit strings in "Other Circuit Classes") stays on one line, as in the PDF */
+p code { white-space: nowrap; }
+/* The "Abstract" title a little larger than the text */
+div.abstract-title { font-size: 1.2em; }
+/* A small grey "Authors" label above the author line, as research blogs set their bylines */
+p.author::before { content: "Authors"; display: block; margin-bottom: 0.35em; color: var(--dim); font-size: 0.72em;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+/* The author note under the byline, as in concept-erasure */
+.author-note { display: inline-block; font-size: 0.8rem; font-weight: normal; opacity: 0.6; margin-top: 0.2rem; }
+/* The two-line summary, under the authors */
+.summary p { margin: 0 0 1.2em; color: var(--soft); font-size: 1.08em; line-height: 1.4; text-align: center; }
+/* Algorithm 1 as algorithmicx sets it: rules above and below the caption and at the end, numbered lines, indented
+   blocks, and right-aligned comments */
+.algorithm { margin: 2em 0; padding-bottom: 0.4em; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+  font-size: 0.85em; line-height: 1.45; counter-reset: alg; }
+.alg-caption { padding: 0.25em 0; margin-bottom: 0.35em; border-bottom: 1px solid var(--fg); }
+.alg-head { padding-left: 0.8em; text-indent: -0.8em; }
+.alg-step { margin: 0.9em 0 0.1em 2.2em; }
+.alg-line { position: relative; counter-increment: alg; padding-left: 2.2em; }
+.alg-line.i1 { padding-left: 3.4em; }
+.alg-line.i2 { padding-left: 4.6em; }
+.alg-line::before { content: counter(alg) ":"; position: absolute; left: 0; width: 1.6em; text-align: right;
+  font-size: 0.8em; line-height: 1.8; }
+.alg-cmt { float: right; margin-left: 1em; }
+.algorithm .katex { font-size: 1.05em; }   /* KaTeX (1.21em) closer to the text size, as in the PDF */
+/* Above the title: back to the home page on the left, the post's date on the right */
+.backbar { display: flex; justify-content: space-between; align-items: baseline; margin: 0.5em 0 1.6em; color: var(--dim);
+  font-size: 0.85em; }
+.backbar a { color: var(--accent); text-decoration: none; }
+.backbar a:hover { color: var(--fg); }
+/* d_model in the page's top-left corner. From 1041px the contents are a left sidebar under it (toc-styles.css keeps
+   them in the page below 1551px): 230-300px wide ("Interactive: Snip the Circuit" on one line), and the text stays centred unless that would put the 720px
+   interactive box under the sidebar, in which case it moves right; either way it sits 40px right of that */
+.dmodel-corner { position: absolute; top: 14px; left: 20px; z-index: 1001; font-size: 1.6em; }
+a.dmodel-corner, a.dmodel-corner:visited { color: var(--accent); text-decoration: none; }   /* links to the home page */
+@media screen and (min-width: 1041px) {
+  :root { --toc-w: clamp(230px, calc((100vw - 720px) / 2 - 45px), 300px); }
+  .dmodel-corner { position: fixed; }
+  #TOC { position: fixed; top: 60px; left: 0; width: var(--toc-w); height: calc(100vh - 60px); max-height: none;
+    margin: 0; border-right: 1px solid var(--muted-border); border-bottom: none; }
+  body { margin-left: calc(max(calc(var(--toc-w) + 65px), calc((100vw - 680px) / 2)) + 40px); margin-right: auto; }
+}
+@media (max-width: 900px) { .dmodel-corner { position: static; display: block; margin-bottom: 0.4em; } }
+/* Switching theme fades the colours (theme.js sets the class for the length of the fade) */
+html.theme-fade, html.theme-fade * { transition: background-color 1.2s ease-in-out, color 1.2s ease-in-out,
+  border-color 1.2s ease-in-out, fill 1.2s ease-in-out, stroke 1.2s ease-in-out !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1.2s; animation-timing-function: ease-in-out; }
+/* Footnotes: a small bold green mark that doesn't open up its line; beside the text, a side note led by its
+   number, without pandoc's back-link; on screens too narrow for the side note, the end-of-page note instead */
+a.footnote-ref { color: var(--accent); font-weight: bold; text-decoration: none; }
+a.footnote-ref sup { font-size: 0.7em; line-height: 0; }
+.sidenote { color: var(--soft); font-size: 0.8rem; line-height: 1.4; }
+.sidenote p { display: inline; margin: 0; }
+.sidenote .sidenote-index { display: inline; position: static; margin-right: 0.3em; font-size: 0.75em;
+  vertical-align: super; line-height: 0; }
+.sidenote .sidenote-index a { color: var(--accent); font-weight: bold; text-decoration: none; }
+.sidenote .footnote-back { display: none; }
+.sidenote-leader { position: absolute; height: 0; border-top: 1px dotted var(--muted-border); transform-origin: 0 0;
+  pointer-events: none; }
+.sidenote-leader.highlighted-footnote { border-top-color: var(--accent); }
+.highlighted-footnote, .highlighted-footnote a, a.highlighted-footnote:link, a.highlighted-footnote:visited {
+  color: var(--accent); }
+#footnotes { font-size: 0.85em; color: var(--soft); }
+#footnotes hr { margin-top: 2em; background-color: var(--muted-border); }
+#footnotes .footnote-back { text-decoration: none; }
+@media (min-width: 1201px) { #footnotes { display: none; } }
+@media (max-width: 1200px) { #sidenote-container { display: none; } }
+/* Below the sidebar width: equal side gutters (toc-styles.css zeroes the left one), and the contents in the page as
+   a plain, fully visible list (there is no hover on a phone to bring a faded list back) */
+@media (max-width: 1040px) {
+  body { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  #TOC { max-height: none; padding: 0; margin: 0 0 2em; background: none; border-bottom: 1px solid var(--muted-border); }
+  #TOC > ul, body.at-top #TOC > ul { opacity: 1; }
+}
+/* In-text citations link to their reference, in the citation's green, underlined only on hover */
+.citation a { color: inherit; text-decoration: none; }
+.citation a:hover { text-decoration: underline; }

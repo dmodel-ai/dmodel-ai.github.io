@@ -11,9 +11,16 @@
     b.textContent = dark() ? "☀" : "☾";
     b.onclick = function () {
       var next = dark() ? "light" : "dark";
-      d.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
-      b.textContent = next === "dark" ? "☀" : "☾";
+      var apply = function () {
+        d.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+        b.textContent = next === "dark" ? "☀" : "☾";
+      };
+      // Cross-fade the whole page as one image; browsers without view transitions fade each element's colours.
+      if (document.startViewTransition) return void document.startViewTransition(apply);
+      d.classList.add("theme-fade");
+      setTimeout(function () { d.classList.remove("theme-fade"); }, 1300);
+      apply();
     };
   });
 })();

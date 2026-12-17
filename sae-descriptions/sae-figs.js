@@ -99,7 +99,7 @@
     }
 
     // label offsets in points from plot_v12.py, scaled to this drawing
-    var OFF = { "GPT-6.2 Astra": [0, 8, "middle"], "Claude Fable 5.2": [-6, 8, "middle"], "Claude Opus 5.5": [-8, 4, "end"],
+    var OFF = { "GPT-6.2 Astra": [0, 8, "middle"], "Claude Fable 5.2": [-6, 11, "middle"], "Claude Opus 5.5": [-8, 4, "end"],
       "GPT-6.2 Sol": [-8, 6, "end"], "Gemini 4 Carbon": [0, 8, "middle"], "Fine-tune": [-10, 4, "end"],
       "Claude Sonnet 5.5": [8, -14], "Kimi K3.1 Pro": [8, -14], "DeepSeek base": [8, -14],
       "Claude Haiku 5.5": [0, 8, "middle"], "Gemini 4 Neon": [-8, -14, "end"], "Grok 4.7": [8, -4],
@@ -252,9 +252,10 @@
     return row;
   }
 
+  var LABELS = { 2: ["Untrained description", "Trained description"],
+    3: ["Neuronpedia’s description", "Our model’s description"], 4: ["Neuronpedia’s description", "Our model’s description"] };
   function featureViewer(host, fig) {
     var n = fig.figure, rows = fig.rows;
-    var cols = fig.columns; // [Feature, left label, right label]
     var tabs = el("div", "sf-tabs");
     tabs.setAttribute("role", "tablist");
     tabs.setAttribute("aria-label", "Feature");
@@ -284,9 +285,9 @@
       }
       p.appendChild(head);
       var descs = el("div", "sf-descs");
-      descs.appendChild(descCard("left", cols[1], a));
+      descs.appendChild(descCard("left", LABELS[n][0], a));
       descs.appendChild(el("div", "sf-arrow", "→"));
-      descs.appendChild(descCard(n === 2 ? "right teal" : "right orange", cols[2], z));
+      descs.appendChild(descCard(n === 2 ? "right teal" : "right orange", LABELS[n][1], z));
       p.appendChild(descs);
 
       var box = el("div", "sf-excerpts");

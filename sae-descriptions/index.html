@@ -2,18 +2,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.11" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="author" content="Shaurya Jain*, Adam Scherlis, Alexana Dubois * Core contributor" />
+  <meta name="author" content="Shaurya Jain*, Adam Scherlis, Alexana Dubois * Core contributor ✉ Correspondence: info@dmodel.ai" />
   <title>Scaling RLVR for Automated Interpretability with Sparse Autoencoder Feature Descriptions</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -47,12 +50,14 @@
   <link rel="stylesheet" href="pandoc.css" />
   <link rel="stylesheet" href="sidenote.css" />
   <link rel="stylesheet" href="toc-styles.css" />
+  <link rel="stylesheet" href="loopmask.css" />
   <link rel="stylesheet" href="post.css" />
   <link rel="stylesheet" href="sae-figs.css" />
   <script src="theme.js"></script>
   <script src="toc-script.js"></script>
   <script src="sidenotes.js"></script>
   <script defer src="sae-figs.js"></script>
+  <script defer src="centerlinks.js"></script>
   <script defer=""
   src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -73,36 +78,50 @@
   href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
 </head>
 <body>
-<nav class="backbar"><div><button class="theme-toggle" type="button" aria-label="Toggle dark mode"></button><span class="dmodel"><span class="math inline">d_{\text{model}}</span></span><a href="/">&larr; Back to main page</a></div><span>December 2026</span></nav>
+<a class="dmodel-corner" href="/" aria-label="dmodel.ai home"><span class="math inline">d_{\text{model}}</span></a>
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
+<nav class="backbar"><a href="/">&larr; Back to main page</a><span>December 17, 2026</span></nav>
 <header id="title-block-header">
 <h1 class="title">Scaling RLVR for Automated Interpretability with
 Sparse Autoencoder Feature Descriptions</h1>
 <p class="author">Shaurya Jain<sup>*</sup>, Adam Scherlis, Alexana
-Dubois<br><span class="author-note">* Core contributor</span></p>
+Dubois<br><span class="author-note">* Core contributor<br>✉
+Correspondence:
+<a href="mailto:info@dmodel.ai">info@dmodel.ai</a></span></p>
 </header>
 <nav id="TOC" role="doc-toc">
 <h2 id="toc-title">Contents</h2>
 <ul>
-<li><a href="#results" id="toc-results">Results</a></li>
-<li><a href="#implications" id="toc-implications">Implications</a></li>
-<li><a href="#whats-next" id="toc-whats-next">What’s next</a></li>
-<li><a href="#references" id="toc-references">References</a></li>
+<li><a href="#introduction" id="toc-introduction"><span
+class="toc-section-number">1</span> Introduction</a></li>
+<li><a href="#results" id="toc-results"><span
+class="toc-section-number">2</span> Results</a></li>
+<li><a href="#implications" id="toc-implications"><span
+class="toc-section-number">3</span> Implications</a></li>
+<li><a href="#whats-next" id="toc-whats-next"><span
+class="toc-section-number">4</span> What’s next</a></li>
+<li><a href="#references" id="toc-references"><span
+class="toc-section-number">5</span> References</a></li>
 </ul>
 </nav>
+<div class="summary">
 <p><span class="dmodel"><span
-class="math inline">d_{\text{model}}</span></span> <em>creates
-reinforcement learning (RL) environments that improve AI agents’ ability
-to work on the most challenging, meaningful problems in interpretability
-and alignment. Here, we show how one of our simplest environments
-improves a model’s performance at a core interpretability task:
-describing sparse autoencoder features.</em></p>
+class="math inline">d_{\text{model}}</span></span> creates reinforcement
+learning (RL) environments that improve AI agents’ ability to work on
+the most challenging, meaningful problems in interpretability and
+alignment. Here, we show how one of our simplest environments improves a
+model’s performance at a core interpretability task: describing sparse
+autoencoder features.</p>
+</div>
+<h1 data-number="1" id="introduction"><span
+class="header-section-number">1</span> Introduction</h1>
 <p>To prevent models from causing harm, we need to understand what
-drives their behavior. When researchers at OpenAI fine-tuned GPT-4o on
-insecure code, they found that the model produced malicious answers to
+drives their behavior. Researchers at OpenAI fine-tuned GPT-4o on
+insecure code and found that the model produced malicious answers to
 questions unrelated to coding <span class="citation"
 data-cites="betley2025emergent">(<a href="#ref-betley2025emergent"
-role="doc-biblioref">Betley et al. 2025</a>)</span>. They were able to
-trace the cause of this behavior to a “toxic persona” feature <span
+role="doc-biblioref">Betley et al. 2025</a>)</span>. They traced the
+cause of this behavior to a “toxic persona” feature <span
 class="citation" data-cites="wang2025persona">(<a
 href="#ref-wang2025persona" role="doc-biblioref">Wang et al.
 2026</a>)</span> using a sparse autoencoder (SAE) and automated
@@ -119,11 +138,10 @@ features SAEs can have without any human intervention! <span
 class="citation" data-cites="bills2023language">(<a
 href="#ref-bills2023language" role="doc-biblioref">Bills et al.
 2023</a>)</span></p>
-<p>So why not just use automated interpretability to label every
-feature? The downside of this process is that <strong>high-quality
-descriptions are costly to make and therefore difficult to
-scale.</strong> For example, describing all 262,144 features of a single
-SAE on one layer of Gemma 2 2B <span class="citation"
+<p>So why not use automated interpretability to label every feature?
+Because high-quality descriptions are costly to make and therefore
+difficult to scale. For example, describing all 262,144 features of a
+single SAE on one layer of Gemma 2 2B <span class="citation"
 data-cites="lieberum2024gemmascope">(<a
 href="#ref-lieberum2024gemmascope" role="doc-biblioref">Lieberum et al.
 2024</a>)</span> using Claude Sonnet 5.5 <span class="citation"
@@ -132,20 +150,21 @@ role="doc-biblioref">Anthropic 2026d</a>)</span> would cost over
 $100,000 (see <a href="#fig:sae-heldout-cost-score">Figure 1</a>).</p>
 <p>We aim to close the gap between closed-source frontier models and
 cheaper open-weight models for automated interpretability. To do so, we
-need a reliable way to measure what makes a good SAE description.</p>
-<p>OpenAI  <span class="citation" data-cites="bills2023language">(<a
-href="#ref-bills2023language" role="doc-biblioref">Bills et al.
-2023</a>)</span> proposed scoring neuron descriptions with an
-explain-then-simulate process where one model writes a description of a
-neuron and then a second model reads that description, and uses it to
-predict how strongly the neuron fires on new text. The description can
-then be scored by correlation between those predictions and the neuron’s
-true activations. Because this score is computed automatically against
-ground truth, it can be treated as a verifiable reward, just like
-checking a math answer or running code against unit tests. We used this
-reward for SAE descriptions to train a cheaper open-weight model for
-automated interpretability with reinforcement learning.</p>
-<h1 id="results">Results</h1>
+need a verifiable signal for what makes a good SAE description.</p>
+<p>We draw on work from OpenAI <span class="citation"
+data-cites="bills2023language">(<a href="#ref-bills2023language"
+role="doc-biblioref">Bills et al. 2023</a>)</span>, who proposed scoring
+neuron descriptions with an explain-then-simulate process: One model
+writes a description of a neuron, then a second model reads that
+description to predict how strongly the neuron fires on new text. We can
+score the description by the correlation between those predictions and
+the neuron’s true activations. Because the score is computed
+automatically against ground truth, it can be treated as a verifiable
+reward. We used this reward for SAE descriptions to train a cheaper
+open-weight model for automated interpretability with reinforcement
+learning.</p>
+<h1 data-number="2" id="results"><span
+class="header-section-number">2</span> Results</h1>
 <p>We fine-tuned DeepSeek V4.1 Flash 1017 with thousands of our
 environments to perform roughly at the level of Claude Sonnet 5.5 and
 beat or approach the performance of other frontier models. We used the
@@ -158,8 +177,10 @@ href="#ref-fireworks2026trainingapi" role="doc-biblioref">Fireworks AI
 <div id="fig:sae-heldout-cost-score" class="sae-figure">
 <div class="saefig" data-fig="1"></div>
 <div class="figcaption">
-<p>Mean grade on the held-out sparse autoencoder feature-description
-problems (graded by GLM-5.3-flash <span class="citation"
+<p><strong>Our fine-tune beats every open-weight model we
+evaluated.</strong> Mean grade on the held-out sparse autoencoder
+feature-description problems (graded by GLM-5.3-Flash <span
+class="citation"
 data-cites="zai2026glm53flash glm5team2026glm5vibecodingagentic">(<a
 href="#ref-zai2026glm53flash" role="doc-biblioref">Z.ai 2026</a>; <a
 href="#ref-glm5team2026glm5vibecodingagentic"
@@ -200,29 +221,30 @@ role="doc-biblioref">StepFun 2026</a>)</span>. The lines show the best
 score available at or below each price, with and without our model.</p>
 </div>
 </div>
-<p>At a high level, the behavior of the trained model changes to include
-additional details beyond which tokens fired, such as conditions that
-separate firing from non-firing. In turn, SAE descriptions become more
-precise.</p>
+<p>After training the model, SAE descriptions capture not just which
+tokens activate a feature, but the conditions that separate firing from
+non-firing.</p>
 <div id="fig:visit-contrasts" class="sae-figure">
 <div class="saefig" data-fig="2"></div>
 <div class="figcaption">
-<p>How descriptions changed from the untrained to the trained model, for
-three training problems. In each problem, the trained description names
-the condition that separates firing from look-alike tokens (bold). The
-bracketed number in each description box is that single description’s
-score. The green numbers under each feature are the mean score over
-rollouts at each point in training. Below each row are seed excerpts the
-agent saw, with the peak token highlighted, plus near-miss controls from
-the grader panel. A near-miss is a look-alike excerpt that fits the
-untrained description but on which the feature does not fire at all
-(activation = 0.00). A good description should predict these as zero.
-Every number on the right of the seed excerpts is the raw SAE activation
-of the highlighted token, not a description score.</p>
+<p><strong>Trained descriptions name what separates firing from
+look-alike tokens.</strong> How descriptions changed from the untrained
+to the trained model, for three training problems. In each problem, the
+trained description names the condition that separates firing from
+look-alike tokens (bold). The bracketed number in each description box
+is that single description’s score. The green numbers under each feature
+are the mean score over rollouts at each point in training. Below each
+row are seed excerpts the agent saw, with the peak token highlighted,
+plus near-miss controls from the grader panel. A near-miss is a
+look-alike excerpt that fits the untrained description but on which the
+feature does not fire at all (activation = 0.00). A good description
+should predict these as zero. Every number on the right of the seed
+excerpts is the raw SAE activation of the highlighted token, not a
+description score.</p>
 </div>
 </div>
 <p>As an example, we also compare our model’s descriptions with those
-publicly available on Neuronpedia <span class="citation"
+available on Neuronpedia <span class="citation"
 data-cites="lin2023neuronpedia">(<a href="#ref-lin2023neuronpedia"
 role="doc-biblioref">Lin 2023</a>)</span>. Based on Neuronpedia’s <a
 href="https://docs.neuronpedia.org/api-and-data/exports">public
@@ -234,73 +256,83 @@ data-cites="gdm2025gemini25flashlite">(<a
 href="#ref-gdm2025gemini25flashlite" role="doc-biblioref">Google
 DeepMind 2025</a>)</span>, which score 0.312 and 0.322 under our setup
 at $0.0014 and $0.0026 per description, respectively.</p>
-<p>Our descriptions are longer but more specific, and that can transform
-what a feature appears to mean. Take the example in <a
+<p>Our model’s longer, more specific descriptions transform our
+understanding of its features. Take the example in <a
 href="#fig:neuronpedia-vs-ours">Figure 3</a>: Neuronpedia’s description
-identifies only the kind of content the feature responds to (“email
-addresses, file names, or version numbers”). Our trained model’s
-description not only provides a fuller description (“identifiers,
-numbers, URLs, versions, timestamps and addresses”) but also identifies
-that repetition is what triggers the feature (“Fires on later copies of
-a token/string repeated earlier in the document”). We think these more
-complex descriptions would make for a great addition to Neuronpedia.</p>
+identifies only the kind of content the feature fires on (“email
+addresses, file names, or version numbers”). Our model’s description
+provides a fuller description (“identifiers, numbers, URLs, versions,
+timestamps and addresses”) and identifies that repetition is what
+triggers the feature (“Fires on later copies of a token/string repeated
+earlier in the document”).</p>
 <div id="fig:neuronpedia-vs-ours" class="sae-figure">
 <div class="saefig" data-fig="3"></div>
 <div class="figcaption">
-<p>Neuronpedia’s description vs. our trained model’s description of the
-same feature, both scored by our grader (number in brackets). Below the
-descriptions, a seed excerpt with each token shaded by the feature’s raw
-SAE activation (darker is stronger; unshaded tokens are exactly 0).</p>
+<p><strong>Our model’s description identifies repetition as the trigger;
+Neuronpedia’s names only the kind of content.</strong> Neuronpedia’s
+description vs. our trained model’s description of the same feature,
+both scored by our grader (number in brackets). Below the descriptions,
+a seed excerpt with each token shaded by the feature’s raw SAE
+activation (darker is stronger; unshaded tokens are exactly 0).</p>
 </div>
 </div>
-<p>Our model’s descriptions also revealed some rather exotic SAE
-features. In <a href="#fig:exotic-features">Figure 4</a>, we highlight
-two interesting features, labeled by Neuronpedia as “AI
-uncertainty/questioning” and “apologetic responses,” compared to our
-model’s descriptions.</p>
+<p>Our model’s descriptions reveal interesting characteristics of
+features that Neuronpedia’s descriptions do not capture. In <a
+href="#fig:exotic-features">Figure 4</a>, we highlight two descriptions,
+labeled by Neuronpedia as “AI uncertainty/questioning” and “apologetic
+responses,” compared to our model’s. For “apologetic responses,” our
+description shows not only that the model is apologizing, but that it
+refuses to respond to a request containing explicit material, which it
+deems harmful.</p>
 <div id="fig:exotic-features" class="sae-figure">
 <div class="saefig" data-fig="4"></div>
 <div class="figcaption">
-<p>Two features we found especially interesting, neither of which our
-model was trained on. Every row shows Neuronpedia’s label and a typical
-description from our trained model, each with its own score from our
-grader (number in brackets). Below each row, a gray note summarizes what
-the feature does, with example text where the highlighted token is where
-it fires.</p>
+<p><strong>Our model’s descriptions capture what Neuronpedia’s labels
+miss.</strong> Two features we found especially interesting, neither of
+which our model was trained on. Every row shows Neuronpedia’s label and
+a typical description from our trained model, each with its own score
+from our grader (number in brackets). Below each row, a gray note
+summarizes what the feature does, with example text where the
+highlighted token is where it fires.</p>
 </div>
 </div>
-<p>In our setup, agents do not run the model they are describing.
-Instead, we provide excerpts and activations at positions in those
-excerpts, and limit the number of turns the agent has to generate an
-answer. We found that when we provide agents access to run the model,
-they performed <em>worse</em> in describing most features. In our
-experience, lower performance is the result of an agent overthinking the
-description, over-indexing on minor cues, and struggling to identify the
+<p>In our setup, we do not allow agents to run the model they are
+describing. Instead, we provide excerpts and activations at specific
+positions in those excerpts. We also limit the number of turns the agent
+has to generate an answer. When we provide agents access to run the
+model, they perform <em>worse</em> at describing most features. In our
+experience, lower performance happens when an agent overthinks the
+description, over-indexes on minor cues, and struggles to identify the
 general pattern features fire on. We plan to address this performance
 issue by scaling the data and designing more clever task curricula.</p>
 <p>We also note that training a model with hundreds of environments does
 not substantially improve the model, but scaling to thousands does.</p>
-<p>To verify that the improvements were not specific to our judge model
-(GLM-5.3-flash), we regraded descriptions under different judge models;
-the relative rankings stayed essentially the same. More intelligent
-models generally make stronger simulations, even from weaker
-descriptions. However, in practice, we found that using a stronger judge
-results in a roughly uniform lift across our evaluation set. With Opus
-5.5 as the judge model, the score lift was about 0.09 across the
-board.</p>
+<p>Initially, we were concerned that the model might learn to write
+descriptions specific to the judge model at hand (GLM-5.3-Flash) instead
+of writing higher quality descriptions. To test this, we regraded
+descriptions under different judge models of varying intelligence.</p>
+<p>Typically, we see that more intelligent models make stronger
+simulations, even from weaker descriptions, and that this shows up as a
+uniform lift in description scores, with relative rankings across models
+writing descriptions staying the same. With Opus 5.5 as the judge, the
+score lift across the models evaluated in <a
+href="#fig:sae-heldout-cost-score">Figure 1</a> was about 0.09 across
+the evaluation set.</p>
 <p>In summary:</p>
 <ul>
-<li><p>our descriptions beat every open model we evaluated and approach
-the best-source models for a fraction of the cost;</p></li>
+<li><p>our descriptions beat every open model we evaluated and narrow
+the quality gap with closed-source models for a fraction of the
+cost;</p></li>
 <li><p>our model generates more specific SAE descriptions than public
 labels;</p></li>
-<li><p>agents who experimented with the model produced worse-performing
-descriptions;</p></li>
+<li><p>on average, agents who had access to the model produced
+worse-performing descriptions;</p></li>
 <li><p>training on thousands of environments, not hundreds, makes a
 difference for model improvement; and</p></li>
 <li><p>changing the judge model does not affect ranking.</p></li>
 </ul>
-<h1 id="implications">Implications</h1>
+<h1 data-number="3" id="implications"><span
+class="header-section-number">3</span> Implications</h1>
 <p>Training models with verifiable rewards can make automated
 interpretability better and cheaper. We think that the same recipe
 should extend beyond SAE features to neurons, attention heads, and other
@@ -311,7 +343,8 @@ within reach in 2027.</p>
 descriptions could have diverse downstream use cases, such as white-box
 monitoring and misalignment localization, among other AI alignment and
 safety applications.</p>
-<h1 id="whats-next">What’s next</h1>
+<h1 data-number="4" id="whats-next"><span
+class="header-section-number">4</span> What’s next</h1>
 <p>We plan to continue training and adjust our data and infrastructure
 before scaling further. We are looking forward to releasing more results
 using our more ambitious interpretability and alignment
@@ -320,7 +353,8 @@ environments!</p>
 descriptions. If you are as excited by these early results as we are, or
 have use cases for our model, reach out to <a
 href="mailto:info@dmodel.ai" class="email">info@dmodel.ai</a></p>
-<h1 class="unnumbered" id="references">References</h1>
+<h1 data-number="5" id="references"><span
+class="header-section-number">5</span> References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent"
 role="list">
 <div id="ref-anthropic2026fable52" class="csl-entry" role="listitem">
@@ -352,8 +386,7 @@ href="https://arxiv.org/abs/2502.17424">https://arxiv.org/abs/2502.17424</a>.
 <div id="ref-bills2023language" class="csl-entry" role="listitem">
 Bills, Steven, Nick Cammarata, Dan Mossing, et al. 2023. <em>Language
 Models Can Explain Neurons in Language Models</em>. <a
-href="https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html"
-class="uri">Https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html</a>.
+href="https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html">https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html</a>.
 </div>
 <div id="ref-bricken2023monosemanticity" class="csl-entry"
 role="listitem">
@@ -375,14 +408,12 @@ Cache Compression</em>.
 <div id="ref-deepseekai2026v41flash1017" class="csl-entry"
 role="listitem">
 DeepSeek-AI. 2026b. <em><span>DeepSeek-V4.1-Flash-1017</span></em>. <a
-href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
-class="uri">Https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017</a>.
+href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017</a>.
 </div>
 <div id="ref-fireworks2026trainingapi" class="csl-entry"
 role="listitem">
 Fireworks AI. 2026. <em>Fireworks Training API</em>. <a
-href="https://docs.fireworks.ai/fine-tuning/training-api/introduction"
-class="uri">Https://docs.fireworks.ai/fine-tuning/training-api/introduction</a>.
+href="https://docs.fireworks.ai/fine-tuning/training-api/introduction">https://docs.fireworks.ai/fine-tuning/training-api/introduction</a>.
 </div>
 <div id="ref-glm5team2026glm5vibecodingagentic" class="csl-entry"
 role="listitem">
@@ -394,19 +425,17 @@ href="https://arxiv.org/abs/2602.15763">https://arxiv.org/abs/2602.15763</a>.
 role="listitem">
 Google DeepMind. 2025. <em><span>Gemini 2.5 Flash-Lite Model
 Card</span></em>. <a
-href="https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf"
-class="uri">Https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf</a>.
+href="https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf">https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf</a>.
 </div>
 <div id="ref-gdm2026gemini4carbon" class="csl-entry" role="listitem">
 Google DeepMind. 2026a. <em><span>Gemini 4 Carbon Model
 Card</span></em>. <a
-href="https://deepmind.google/models/model-cards/gemini-4-carbon/"
-class="uri">Https://deepmind.google/models/model-cards/gemini-4-carbon/</a>.
+href="https://deepmind.google/models/model-cards/gemini-4-carbon/">https://deepmind.google/models/model-cards/gemini-4-carbon/</a>.
 </div>
 <div id="ref-gdm2026gemini4neon" class="csl-entry" role="listitem">
 Google DeepMind. 2026b. <em><span>Gemini 4 Neon Model Card</span></em>.
-<a href="https://deepmind.google/models/model-cards/gemini-4-neon/"
-class="uri">Https://deepmind.google/models/model-cards/gemini-4-neon/</a>.
+<a
+href="https://deepmind.google/models/model-cards/gemini-4-neon/">https://deepmind.google/models/model-cards/gemini-4-neon/</a>.
 </div>
 <div id="ref-lieberum2024gemmascope" class="csl-entry" role="listitem">
 Lieberum, Tom, Senthooran Rajamanoharan, Arthur Conmy, et al. 2024.
@@ -421,14 +450,12 @@ href="https://www.neuronpedia.org">https://www.neuronpedia.org</a>.
 </div>
 <div id="ref-moonshot2026kimik31pro" class="csl-entry" role="listitem">
 Moonshot AI. 2026. <em><span>Introducing Kimi K3.1 Pro</span></em>. <a
-href="https://www.kimi.com/blog/kimi-k3-1-pro"
-class="uri">Https://www.kimi.com/blog/kimi-k3-1-pro</a>.
+href="https://www.kimi.com/blog/kimi-k3-1-pro">https://www.kimi.com/blog/kimi-k3-1-pro</a>.
 </div>
 <div id="ref-openai2024gpt4omini" class="csl-entry" role="listitem">
 OpenAI. 2024. <em><span class="nocase">GPT-4o mini</span>: Advancing
 Cost-Efficient Intelligence</em>. <a
-href="https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/"
-class="uri">Https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/</a>.
+href="https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/">https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/</a>.
 </div>
 <div id="ref-openai2026gpt62" class="csl-entry" role="listitem">
 OpenAI. 2026. <em><span>GPT-6.2 System Card</span></em>. OpenAI. <a
@@ -436,8 +463,7 @@ href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol">https://deployments
 </div>
 <div id="ref-stepfun2026step5" class="csl-entry" role="listitem">
 StepFun. 2026. <em>Step 5 Preview</em>. <a
-href="https://huggingface.co/stepfun-ai/Step-5-Preview"
-class="uri">Https://huggingface.co/stepfun-ai/Step-5-Preview</a>.
+href="https://huggingface.co/stepfun-ai/Step-5-Preview">https://huggingface.co/stepfun-ai/Step-5-Preview</a>.
 </div>
 <div id="ref-wang2025persona" class="csl-entry" role="listitem">
 Wang, Miles, Tom Dupré la Tour, Olivia Watkins, et al. 2026.
@@ -446,13 +472,11 @@ Wang, Miles, Tom Dupré la Tour, Olivia Watkins, et al. 2026.
 </div>
 <div id="ref-xai2026grok47" class="csl-entry" role="listitem">
 <span class="nocase">xAI</span>. 2026. <em>Grok 4.7 Model Card</em>. <a
-href="https://media.x.ai/v1/website/4p7card-5eccc980.pdf"
-class="uri">Https://media.x.ai/v1/website/4p7card-5eccc980.pdf</a>.
+href="https://media.x.ai/v1/website/4p7card-5eccc980.pdf">https://media.x.ai/v1/website/4p7card-5eccc980.pdf</a>.
 </div>
 <div id="ref-zai2026glm53flash" class="csl-entry" role="listitem">
 Z.ai. 2026. <em><span>GLM-5.3-Flash</span></em>. <a
-href="https://huggingface.co/zai-org/GLM-5.3-Flash"
-class="uri">Https://huggingface.co/zai-org/GLM-5.3-Flash</a>.
+href="https://huggingface.co/zai-org/GLM-5.3-Flash">https://huggingface.co/zai-org/GLM-5.3-Flash</a>.
 </div>
 </div>
 </body>

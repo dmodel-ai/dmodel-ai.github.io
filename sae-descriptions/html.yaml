@@ -1,6 +1,6 @@
 input-file:
   - blog_post.md
-number-sections: false
+number-sections: true
 toc: true
 standalone: true
 include-before-body:
@@ -12,6 +12,7 @@ css:
   - pandoc.css
   - sidenote.css
   - toc-styles.css
+  - loopmask.css
   - post.css
   - sae-figs.css
 filters:
@@ -23,3 +24,4 @@ variables:
     - "<script src=\"toc-script.js\"></script>"
     - "<script src=\"sidenotes.js\"></script>"
     - "<script defer src=\"sae-figs.js\"></script>"
+    - "<script defer src=\"centerlinks.js\"></script>"

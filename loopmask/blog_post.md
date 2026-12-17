@@ -200,7 +200,7 @@ In this blog post, we show that frontier agents can find a new algorithm for dis
 As agent evals and post-training become more and more central to improving the performance of frontier models, we can anticipate more and more ambitious circuit-related problems being solvable with agents, and we hope CircuitBench can serve as the foundation. For next steps, we plan to scale up CircuitBench with more problems from the other circuit classes, run LoopMask on larger models and on finer nodes such as SAE features, and test whether agents can also describe what each node of a circuit does.
 
 ::: correction
-**Correction (December 17, 2026):** We revised the numbers in this post in two ways. (a) When we say that method A's circuits are X% sparser than method B's, X is now $1 - S_B / S_A$, where $S_A$ and $S_B$ are the two methods' sparsity scores. (b) When we compare methods, we only consider circuits that pass the accuracy floor.
+**Correction (December 17, 2026):** We revised the numbers in this post in two ways. (a) When we say that method A's circuits are X% sparser than method B's, X is now $1 - S_B / S_A$, where $S_A$ and $S_B$ are the two methods' sparsity scores. (b) When we compare circuit sizes, we only consider circuits that pass the accuracy floor.
 :::
 
 [^astra]: GPT-6.3 Astra, the other highest-scoring agent, scores about the same as Fable 5.2 (about 0.600).

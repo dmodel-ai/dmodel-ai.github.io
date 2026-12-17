@@ -129,7 +129,7 @@ class="toc-section-number">8</span> References</a></li>
 <div class="summary">
 <p>The best frontier coding agents converge on a new circuit-discovery
 algorithm, <strong>LoopMask</strong>, which finds <a
-href="#agentic-circuit-discovery"><strong><span class="accent">44%
+href="#agentic-circuit-discovery"><strong><span class="accent">53%
 sparser</span></strong></a> circuits than the best prior automated
 methods. We release LoopMask and introduce
 <strong>CircuitBench</strong>, a benchmark for how well agents discover
@@ -380,7 +380,7 @@ class="math inline">E_{\text{full}}</span> edges has the sparsity score
 \frac{N}{N_{\text{full}}}\right)\left(1 -
 \frac{E}{E_{\text{full}}}\right),</span> and its score is <span
 class="math inline">S</span> if its accuracy is above the floor, and 0
-otherwise. By this score, LoopMask’s circuits are 44% sparser than those
+otherwise. By this score, LoopMask’s circuits are 53% sparser than those
 of Edge Pruning, the best prior automated method.</p>
 <p>We evaluate the agents on problems from five circuit classes (domain,
 contrast, suppression, probe, and bridge), spanning a range of
@@ -480,11 +480,10 @@ These give the agents a small bump over plain LoopMask.</p>
 <h2 data-number="5.2" id="sec:comparison"><span
 class="header-section-number">5.2</span> Comparison with Other
 Methods</h2>
-<p>We compare our agent’s circuits (Opus 5.5 at max effort, 3-hour time
-budget) with those of two standard automated methods, EAP-IG and Edge
-Pruning, and with those of LoopMask. Each method runs five times per
-problem, and we report the best run for each problem (the best-of-five
-score).</p>
+<p>We compare our agent’s circuits (Fable 5.2 at max effort, 1-hour time
+budget)<a href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a> with those of two standard automated
+methods, EAP-IG and Edge Pruning, and with those of LoopMask.</p>
 <p><strong>EAP-IG</strong> (edge attribution patching with integrated
 gradients) <span class="citation"
 data-cites="hanna2024faith sundararajan2017axiomatic syed2024attribution">(<a
@@ -516,34 +515,34 @@ edges kept and keep the sparsest circuit that meets the accuracy
 floor.</p>
 <figure id="fig:size_vs_accuracy">
 <img src="images/size_vs_accuracy.svg"
-alt="Among circuits that pass the accuracy floor, the circuits that the agent and LoopMask discover are far smaller than those of Edge Pruning and EAP-IG. Each bar shows the median size, across problems, of the best circuit that a method finds (across five seeds), with 95% intervals. (A) Circuit edges / model edges (log scale). (B) Circuit nodes / model nodes." />
+alt="Among circuits that pass the accuracy floor, the circuits that the agent and LoopMask discover are far smaller than those of Edge Pruning and EAP-IG. Each bar shows the median size, across problems, of the best circuit that a method finds, with 95% intervals. (A) Circuit edges / model edges (log scale). (B) Circuit nodes / model nodes." />
 <figcaption aria-hidden="true"><strong>Among circuits that pass the
 accuracy floor, the circuits that the agent and LoopMask discover are
 far smaller than those of Edge Pruning and EAP-IG.</strong> Each bar
 shows the median size, across problems, of the best circuit that a
-method finds (across five seeds), with 95% intervals.
-<strong>(A)</strong> Circuit edges / model edges (log scale).
-<strong>(B)</strong> Circuit nodes / model nodes.</figcaption>
+method finds, with 95% intervals. <strong>(A)</strong> Circuit edges /
+model edges (log scale). <strong>(B)</strong> Circuit nodes / model
+nodes.</figcaption>
 </figure>
-<p>The agent’s circuits have a best-of-five score of 0.655 on average,
-far higher than those of Edge Pruning (0.405) and EAP-IG (0.047), across
-all problems. Compared only across circuits that pass the accuracy
-floor, the agent’s circuits are far smaller (4.3% of the model’s edges
-and 31.2% of its nodes at the median, against 5.7% and 56.2% for Edge
-Pruning and 34.5% and 100% for EAP-IG; Figure <a
+<p>The agent’s circuits have a score of 0.598 on average, far higher
+than those of Edge Pruning (0.349) and EAP-IG (0.048), across all
+problems. Compared only across circuits that pass the accuracy floor,
+the agent’s circuits are far smaller (5.9% of the model’s edges and
+34.5% of its nodes at the median, against 6.8% and 59.9% for Edge
+Pruning and 46.6% and 100% for EAP-IG; Figure <a
 href="#fig:size_vs_accuracy">2</a>). However, the agent does only
 marginally better than the LoopMask script, finding circuits that are
-13% sparser: the script has a best-of-five score of 0.582 and keeps 4.8%
-of the edges and 35.2% of the nodes.</p>
+12% sparser: the script has a score of 0.534 and keeps 5.6% of the edges
+and 35.8% of the nodes.</p>
 <div class="claimbox">
 <p>Among circuits that pass the accuracy floor, agents and LoopMask find
-circuits that are 62% and 44% sparser, respectively, than those of Edge
+circuits that are 71% and 53% sparser, respectively, than those of Edge
 Pruning, the best previous method.</p>
 </div>
 <h2 data-number="5.3" id="circuitbench-comparing-frontier-agents"><span
 class="header-section-number">5.3</span> CircuitBench: Comparing
 Frontier Agents</h2>
-<p>We run 11 frontier models on CircuitBench: six Claude models <span
+<p>We run 12 frontier models on CircuitBench: six Claude models <span
 class="citation"
 data-cites="anthropic2026opus47 anthropic2026fable5 anthropic2026opus5 anthropic2026fable51 anthropic2026opus55 anthropic2026fable52">(<a
 href="#ref-anthropic2026opus47" role="doc-biblioref">Anthropic
@@ -552,10 +551,12 @@ role="doc-biblioref">2026a</a>, <a href="#ref-anthropic2026opus5"
 role="doc-biblioref">2026e</a>, <a href="#ref-anthropic2026fable51"
 role="doc-biblioref">2026b</a>, <a href="#ref-anthropic2026opus55"
 role="doc-biblioref">2026f</a>, <a href="#ref-anthropic2026fable52"
-role="doc-biblioref">2026c</a>)</span> at effort levels ranging from
-medium to max, GPT-6.1 Sol <span class="citation"
-data-cites="openai2026gpt61sol">(<a href="#ref-openai2026gpt61sol"
-role="doc-biblioref">OpenAI 2026</a>)</span>, Gemini 4 Neon <span
+role="doc-biblioref">2026c</a>)</span> at max effort, GPT-6.1 Sol <span
+class="citation" data-cites="openai2026gpt61sol">(<a
+href="#ref-openai2026gpt61sol" role="doc-biblioref">OpenAI
+2026a</a>)</span>, GPT-6.3 Astra <span class="citation"
+data-cites="openai2026gpt63astra">(<a href="#ref-openai2026gpt63astra"
+role="doc-biblioref">OpenAI 2026b</a>)</span>, Gemini 4 Neon <span
 class="citation" data-cites="google2026gemini4neon">(<a
 href="#ref-google2026gemini4neon" role="doc-biblioref">Google
 2026b</a>)</span>, Gemini 4 Carbon <span class="citation"
@@ -566,48 +567,37 @@ data-cites="moonshot2026kimik31pro">(<a
 href="#ref-moonshot2026kimik31pro" role="doc-biblioref">Moonshot AI
 2026</a>)</span>, and GLM-5.3 <span class="citation"
 data-cites="zai2026glm53">(<a href="#ref-zai2026glm53"
-role="doc-biblioref">Z.ai 2026</a>)</span>. Each model runs each problem
-five times, and we report the mean score across all runs. We use the
-mean here, rather than the best-of-five score of Section <a
-href="#sec:comparison">5.2</a>, because CircuitBench asks how well a
-model does per run, whereas when comparing methods in Section <a
-href="#sec:comparison">5.2</a>, we care about the best circuit each
-method can find.</p>
+role="doc-biblioref">Z.ai 2026</a>)</span>. We report each model’s mean
+score.</p>
 <p>See Figure <a href="#fig:price_and_release_score">3</a>, which plots
 every model’s mean score against its cost per run (A) and its release
 date (B).</p>
 <figure id="fig:price_and_release_score">
 <img src="images/price_and_release_score.svg"
-alt="Opus 5.5 dominates the price–score Pareto frontier curve, and Claude models’ best mean scores rose substantially from 0.300 to 0.615 over 2026. Each data point is a model’s mean score across all runs (five runs per circuit). (A) Mean score against cost per run. The purple line and shading mark the Claude models’ price–score frontier. (B) Mean score against the model’s release date. The step line marks the best mean score to date. Open-weight models are months behind frontier models across both cost and score, and the model scores are increasing consistently over time." />
-<figcaption aria-hidden="true"><strong>Opus 5.5 dominates the
-price–score Pareto frontier curve, and Claude models’ best mean scores
-rose substantially from 0.300 to 0.615 over 2026.</strong> Each data
-point is a model’s mean score across all runs (five runs per circuit).
-<strong>(A)</strong> Mean score against cost per run. The purple line
-and shading mark the Claude models’ price–score frontier.
-<strong>(B)</strong> Mean score against the model’s release date. The
-step line marks the best mean score to date. Open-weight models are
-months behind frontier models across both cost and score, and the model
-scores are increasing consistently over time.</figcaption>
+alt="Fable 5.2 and GPT-6.3 Astra top the price–score Pareto frontier curve, and Claude models’ best mean scores rose substantially from 0.331 to 0.598 over 2026. Each data point is a model’s mean score. (A) Mean score against cost per run. The purple line and shading mark the price–score frontier. (B) Mean score against the model’s release date. The step line marks the best mean score to date. Open-weight models are months behind frontier models in score, and the model scores are increasing consistently over time." />
+<figcaption aria-hidden="true"><strong>Fable 5.2 and GPT-6.3 Astra top
+the price–score Pareto frontier curve, and Claude models’ best mean
+scores rose substantially from 0.331 to 0.598 over 2026.</strong> Each
+data point is a model’s mean score. <strong>(A)</strong> Mean score
+against cost per run. The purple line and shading mark the price–score
+frontier. <strong>(B)</strong> Mean score against the model’s release
+date. The step line marks the best mean score to date. Open-weight
+models are months behind frontier models in score, and the model scores
+are increasing consistently over time.</figcaption>
 </figure>
-<p><strong>Opus 5.5 is the most cost-efficient agent.</strong> Opus 5.5
-leads the price–score frontier. At 1 hour, Fable 5.2 scores about the
-same as Opus 5.5, but it costs more at every effort level. Note that a
-6-hour budget did not improve on the 3-hour one (0.594).</p>
+<p><strong>GPT-6.1 Sol is the most cost-efficient agent.</strong>
+GPT-6.1 Sol leads the price–score frontier. At 1 hour, Fable 5.2 scores
+about the same as Opus 5.5, but it costs more.</p>
 <p><strong>Scores rose quickly across releases.</strong> The best Claude
-model’s mean score rose from 0.300 for Opus 4.7 in April 2026 to 0.615
-for Opus 5.5 in September 2026.</p>
-<p><strong>Open-weight models trail by one to four and a half
+model’s mean score rose from 0.331 for Opus 4.7 in April 2026 to 0.598
+for Fable 5.2 in November 2026.</p>
+<p><strong>Open-weight models trail by four to four and a half
 months.</strong> The two open-weight models, Kimi K3.1 Pro and GLM-5.3,
-score 0.404 and 0.319, respectively. On score alone, Kimi K3.1 Pro
-(released in October 2026) scores just below Fable 5 (0.419), which was
+score 0.434 and 0.328, respectively. On score alone, Kimi K3.1 Pro
+(released in October 2026) scores just below Fable 5 (0.480), which was
 released four and a half months prior, and similarly, GLM-5.3 (released
 in August 2026) was released around two months later than Fable 5 (and
-scores worse). Open-weight models are also more expensive: a month
-before Kimi K3.1 Pro’s release, Opus 5.5 at medium effort already scored
-higher (0.463) at under half its cost, and three and a half weeks before
-GLM-5.3’s release, Opus 5 at high effort beat it across both score and
-cost.</p>
+scores worse).</p>
 <h1 data-number="6" id="limitations"><span
 class="header-section-number">6</span> Limitations</h1>
 <p><strong>Small models with known algorithms:</strong> Every Seq2Seq
@@ -641,7 +631,7 @@ repeatedly removes nodes and edges. We find that the best agents
 outperform EAP-IG and Edge Pruning, and slightly outperform the fixed
 LoopMask script. Additionally, we introduce CircuitBench; from this, we
 find that agents’ scores rose quickly across 2026 model releases, and
-the open-weight models we tested trail the frontier models by one to
+the open-weight models we tested trail the frontier models by four to
 four and a half months.</p>
 <p>As agent evals and post-training become more and more central to
 improving the performance of frontier models, we can anticipate more and
@@ -829,9 +819,14 @@ Introduction to Circuits</span>.”</span> <em>Distill</em>. <a
 href="https://doi.org/10.23915/distill.00024.001">https://doi.org/10.23915/distill.00024.001</a>.
 </div>
 <div id="ref-openai2026gpt61sol" class="csl-entry" role="listitem">
-OpenAI. 2026. <span>“<span>Introducing GPT-6.1 Sol</span>.”</span> Model
-announcement. <a
+OpenAI. 2026a. <span>“<span>Introducing GPT-6.1 Sol</span>.”</span>
+Model announcement. <a
 href="https://openai.com/index/introducing-gpt-6-1-sol/">https://openai.com/index/introducing-gpt-6-1-sol/</a>.
+</div>
+<div id="ref-openai2026gpt63astra" class="csl-entry" role="listitem">
+———. 2026b. <span>“<span>Introducing GPT-6.3 Astra</span>.”</span> Model
+announcement. <a
+href="https://openai.com/index/introducing-gpt-6-3-astra/">https://openai.com/index/introducing-gpt-6-3-astra/</a>.
 </div>
 <div id="ref-radford2019language" class="csl-entry" role="listitem">
 Radford, Alec, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and
@@ -893,6 +888,9 @@ role="doc-endnotes">
 <li id="fn1"><p>The floor is lower for contrast circuits because their
 accuracy on the held-out inputs is a product of two accuracies.<a
 href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>GPT-6.3 Astra, the other highest-scoring agent, scores
+about the same as Fable 5.2 (about 0.600).<a href="#fnref2"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 </body>

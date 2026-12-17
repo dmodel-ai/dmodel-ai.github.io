@@ -1,6 +1,6 @@
 ---
 title: 'Scaling RLVR for Automated Interpretability with Sparse Autoencoder Feature Descriptions'
-author: 'Shaurya Jain<br><span class="author-note">✉ Correspondence: <a href="mailto:info@dmodel.ai">info@dmodel.ai</a></span>'
+author: 'Shaurya Jain<br><span class="author-note">✉ Correspondence: <a href="mailto:shaurya@dmodel.ai">shaurya@dmodel.ai</a></span>'
 author-meta: 'Shaurya Jain'
 bibliography: references.bib
 link-citations: true

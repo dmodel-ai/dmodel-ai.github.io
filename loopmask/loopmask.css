@@ -124,6 +124,9 @@ a.footnote-ref sup { font-size: 0.7em; line-height: 0; }
   vertical-align: super; line-height: 0; }
 .sidenote .sidenote-index a { color: var(--accent); font-weight: bold; text-decoration: none; }
 .sidenote .footnote-back { display: none; }
+.sidenote-leader { position: absolute; height: 0; border-top: 1px dotted var(--muted-border); transform-origin: 0 0;
+  pointer-events: none; }
+.sidenote-leader.highlighted-footnote { border-top-color: var(--accent); }
 .highlighted-footnote, .highlighted-footnote a, a.highlighted-footnote:link, a.highlighted-footnote:visited {
   color: var(--accent); }
 #footnotes { font-size: 0.85em; color: var(--soft); }

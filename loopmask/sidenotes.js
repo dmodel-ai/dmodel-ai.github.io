@@ -17,6 +17,7 @@
   let sidenoteElements = [];
   let figureElements = [];
   let footnoteRefs = [];
+  let leaderElements = [];
   let sidenoteMaxWidth = "18em";
 
   // Main initialization
@@ -62,6 +63,12 @@
       // Append to container.
       sidenoteContainer.appendChild(sidenote);
       sidenoteElements.push(sidenote);
+
+      // A faint dotted line across the gutter, from the text column to the note.
+      const leader = document.createElement("div");
+      leader.classList.add("sidenote-leader");
+      sidenoteContainer.appendChild(leader);
+      leaderElements.push(leader);
     });
 
     // Add hover listeners to highlight the corresponding ref & sidenote.
@@ -83,6 +90,8 @@
 
     // Reposition on window resize.
     window.addEventListener("resize", debounce(positionSidenotes, 200));
+    // and when figures or math above a note finish rendering and push the text down.
+    new ResizeObserver(debounce(positionSidenotes, 100)).observe(document.body);
   }
 
   // Recompute positions of the sidenotes in the right column.
@@ -111,7 +120,13 @@
       // Each corresponding reference.
       const ref = footnoteRefs[idx];
       const refRect = ref.getBoundingClientRect();
-      const desiredTop = window.scrollY + refRect.top; // absolute top of the reference.
+      const range = document.createRange();
+      range.selectNodeContents(ref.closest("p"));   // the rest of the reference's line of text
+      const onLine = [...range.getClientRects()].filter((r) => r.top < refRect.bottom && r.bottom > refRect.top);
+      const lineEnd = Math.max(...onLine.map((r) => r.right));
+      const line = onLine.reduce((a, r) => (r.height > a.height ? r : a));   // full-size text, not the raised reference number
+      const half = parseFloat(getComputedStyle(note).lineHeight) / 2;
+      const desiredTop = window.scrollY + (line.top + line.bottom) / 2 - half; // the note's first line sits level with it.
 
       // Convert desiredTop into local coords of container.
       const localTop = desiredTop - containerTop;
@@ -142,6 +157,12 @@
           }
       });
       note.style.top = nextTop + "px";
+      const x1 = lineEnd + 8 - (mainRect.right - 26), x2 = -6, y1 = localTop + half, y2 = nextTop + half;
+      const leader = leaderElements[idx];
+      leader.style.left = x1 + "px";
+      leader.style.top = y1 + "px";
+      leader.style.width = Math.hypot(x2 - x1, y2 - y1) + "px";
+      leader.style.transform = "rotate(" + Math.atan2(y2 - y1, x2 - x1) + "rad)";
       note.style.left = "0"; // keep everything in one column.
 
 
@@ -158,9 +179,11 @@
     if (highlightOn) {
       ref.classList.add("highlighted-footnote");
       note.classList.add("highlighted-footnote");
+      leaderElements[index].classList.add("highlighted-footnote");
     } else {
       ref.classList.remove("highlighted-footnote");
       note.classList.remove("highlighted-footnote");
+      leaderElements[index].classList.remove("highlighted-footnote");
     }
   }
 

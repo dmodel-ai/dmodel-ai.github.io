@@ -104,7 +104,7 @@ We evaluate the agents on problems from five circuit classes (domain, contrast, 
 
 ## LoopMask
 
-**The highest-scoring agents (Opus 5.5 and Fable 5.2) converge on the same method, which we call LoopMask**. We release code for LoopMask at <https://github.com/dmodel-ai/loopmask_circuits>.
+**The highest-scoring agents (Fable 5.2, GPT-6.3 Astra and Opus 5.5) converge on the same method, which we call LoopMask**. We release code for LoopMask at <https://github.com/dmodel-ai/loopmask_circuits>.
 
 LoopMask runs in three steps (Algorithm [1](#alg:loopmask)): (1) a learned mask over the full model's nodes and edges, (2) a looped learned edge mask over the best circuit kept from (1), and (3) a final edge clean-up.
 

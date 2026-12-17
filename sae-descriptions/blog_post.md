@@ -10,8 +10,6 @@ link-citations: true
 [$d_{\text{model}}$]{.dmodel} creates reinforcement learning (RL) environments that improve AI agents' ability to work on the most challenging, meaningful problems in interpretability and alignment. Here, we show how one of our simplest environments improves a model's performance at a core interpretability task: describing sparse autoencoder features.
 :::
 
-# Introduction
-
 To prevent models from causing harm, we need to understand what drives their behavior. Researchers at OpenAI fine-tuned GPT-4o on insecure code and found that the model produced malicious answers to questions unrelated to coding [@betley2025emergent]. They traced the cause of this behavior to a "toxic persona" feature [@wang2025persona] using a sparse autoencoder (SAE) and automated interpretability.
 
 SAEs separate model activations into features [@bricken2023monosemanticity; @cunningham2023sae], but they alone cannot label features. Without the ability to label features, we cannot diagnose which ones are causing harmful model behavior. Automated interpretability, however, allows for labeling the huge number of features SAEs can have without any human intervention! [@bills2023language]

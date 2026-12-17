@@ -91,16 +91,10 @@ Correspondence:
 <nav id="TOC" role="doc-toc">
 <h2 id="toc-title">Contents</h2>
 <ul>
-<li><a href="#introduction" id="toc-introduction"><span
-class="toc-section-number">1</span> Introduction</a></li>
-<li><a href="#results" id="toc-results"><span
-class="toc-section-number">2</span> Results</a></li>
-<li><a href="#implications" id="toc-implications"><span
-class="toc-section-number">3</span> Implications</a></li>
-<li><a href="#whats-next" id="toc-whats-next"><span
-class="toc-section-number">4</span> What’s next</a></li>
-<li><a href="#references" id="toc-references"><span
-class="toc-section-number">5</span> References</a></li>
+<li><a href="#results" id="toc-results">Results</a></li>
+<li><a href="#implications" id="toc-implications">Implications</a></li>
+<li><a href="#whats-next" id="toc-whats-next">What’s next</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
 </ul>
 </nav>
 <div class="summary">
@@ -112,8 +106,6 @@ alignment. Here, we show how one of our simplest environments improves a
 model’s performance at a core interpretability task: describing sparse
 autoencoder features.</p>
 </div>
-<h1 data-number="1" id="introduction"><span
-class="header-section-number">1</span> Introduction</h1>
 <p>To prevent models from causing harm, we need to understand what
 drives their behavior. Researchers at OpenAI fine-tuned GPT-4o on
 insecure code and found that the model produced malicious answers to
@@ -162,8 +154,7 @@ automatically against ground truth, it can be treated as a verifiable
 reward. We used this reward for SAE descriptions to train a cheaper
 open-weight model for automated interpretability with reinforcement
 learning.</p>
-<h1 data-number="2" id="results"><span
-class="header-section-number">2</span> Results</h1>
+<h1 id="results">Results</h1>
 <p>We fine-tuned DeepSeek V4.1 Flash 1017 with thousands of our
 environments to perform roughly at the level of Claude Sonnet 5.5 and
 beat or approach the performance of other frontier models. We used the
@@ -328,8 +319,7 @@ worse-performing descriptions;</p></li>
 difference for model improvement; and</p></li>
 <li><p>changing the judge model does not affect ranking.</p></li>
 </ul>
-<h1 data-number="3" id="implications"><span
-class="header-section-number">3</span> Implications</h1>
+<h1 id="implications">Implications</h1>
 <p>Training models with verifiable rewards can make automated
 interpretability better and cheaper. We think that the same recipe
 should extend beyond SAE features to neurons, attention heads, and other
@@ -340,8 +330,7 @@ within reach in 2027.</p>
 descriptions could have diverse downstream use cases, such as white-box
 monitoring and misalignment localization, among other AI alignment and
 safety applications.</p>
-<h1 data-number="4" id="whats-next"><span
-class="header-section-number">4</span> What’s next</h1>
+<h1 id="whats-next">What’s next</h1>
 <p>We plan to continue training and adjust our data and infrastructure
 before scaling further. We are looking forward to releasing more results
 using our more ambitious interpretability and alignment
@@ -350,8 +339,7 @@ environments!</p>
 descriptions. If you are as excited by these early results as we are, or
 have use cases for our model, reach out to <a
 href="mailto:info@dmodel.ai" class="email">info@dmodel.ai</a></p>
-<h1 data-number="5" id="references"><span
-class="header-section-number">5</span> References</h1>
+<h1 id="references">References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent"
 role="list">
 <div id="ref-anthropic2026fable52" class="csl-entry" role="listitem">

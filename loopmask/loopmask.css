@@ -114,6 +114,7 @@ a.dmodel-corner, a.dmodel-corner:visited { color: var(--accent); text-decoration
 /* Switching theme fades the colours (theme.js sets the class for the length of the fade) */
 html.theme-fade, html.theme-fade * { transition: background-color 1.2s ease-in-out, color 1.2s ease-in-out,
   border-color 1.2s ease-in-out, fill 1.2s ease-in-out, stroke 1.2s ease-in-out !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1.2s; animation-timing-function: ease-in-out; }
 /* Footnotes: a small bold green mark that doesn't open up its line; beside the text, a side note led by its
    number, without pandoc's back-link; on screens too narrow for the side note, the end-of-page note instead */
 a.footnote-ref { color: var(--accent); font-weight: bold; text-decoration: none; }

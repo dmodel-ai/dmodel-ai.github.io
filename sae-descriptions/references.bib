@@ -1,0 +1,541 @@
+% Models and SAEs used by sae-descriptions-interactive (boxed no-bash).
+% Entries marked VERBATIM are copied from the Hugging Face card at the pinned revision (sweep/revisions.py).
+% Entries marked WRITTEN were assembled by us: the card gives a link but no BibTeX. Check them before submission.
+
+% ---------- Models ----------
+% VERBATIM: openai/gpt-oss-20b
+@misc{openai2025gptoss120bgptoss20bmodel,
+      title={gpt-oss-120b \& gpt-oss-20b Model Card},
+      author={OpenAI},
+      year={2025},
+      eprint={2508.10925},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2508.10925},
+}
+
+% VERBATIM: Qwen/Qwen3-14B
+@misc{qwen3technicalreport,
+      title={Qwen3 Technical Report},
+      author={Qwen Team},
+      year={2025},
+      eprint={2505.09388},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2505.09388},
+}
+
+% VERBATIM: Qwen/Qwen3.5-0.8B, -4B, -9B-Base, -27B
+@misc{qwen3.5,
+    title  = {{Qwen3.5}: Towards Native Multimodal Agents},
+    author = {{Qwen Team}},
+    month  = {February},
+    year   = {2026},
+    url    = {https://qwen.ai/blog?id=qwen3.5}
+}
+
+% VERBATIM: google/gemma-4-E2B, -E4B, -31B
+@misc{gemmateam2026gemma4,
+      title={Gemma 4 Technical Report},
+      author={Gemma Team},
+      year={2026},
+      eprint={2607.02770},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2607.02770},
+}
+
+% VERBATIM: unsloth/gemma-3-27b-pt (mirror of google/gemma-3-27b-pt)
+@article{gemma_2025,
+    title={Gemma 3},
+    url={https://goo.gle/Gemma3Report},
+    publisher={Kaggle},
+    author={Gemma Team},
+    year={2025}
+}
+
+% WRITTEN: allenai/Olmo-3-1025-7B. The card links only https://allenai.org/papers/olmo3 (no BibTeX). Check the year.
+@misc{olmo3,
+    title  = {{Olmo 3}},
+    author = {{Team Olmo}},
+    year   = {2025},
+    url    = {https://allenai.org/papers/olmo3}
+}
+
+% WRITTEN: unsloth/Llama-3.1-8B-Instruct (mirror of meta-llama/Llama-3.1-8B-Instruct). The card cites nothing.
+% The arXiv ID and title are from general knowledge, not the card: check them.
+@misc{grattafiori2024llama3herd,
+    title         = {The {Llama} 3 Herd of Models},
+    author        = {{Llama Team, AI @ Meta}},
+    year          = {2024},
+    eprint        = {2407.21783},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.AI},
+    url           = {https://arxiv.org/abs/2407.21783}
+}
+
+% ---------- SAEs ----------
+% VERBATIM: decoderesearch/olmo-3-saes
+@misc{decode2026olmo3saes,
+  author       = {Chanin, David and Lin, Johnny},
+  title        = {{Olmo-3} Sparse Autoencoders},
+  year         = {2026},
+  organization = {Decode Research},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/decoderesearch/olmo-3-saes}}
+}
+
+% VERBATIM: decoderesearch/gemma-4-saes
+@misc{decode2026gemma4saes,
+  author       = {Chanin, David and Lin, Johnny},
+  title        = {{Gemma-4} Sparse Autoencoders},
+  year         = {2026},
+  organization = {Decode Research},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/decoderesearch/gemma-4-saes}}
+}
+
+% VERBATIM: decoderesearch/qwen-3.5-saes
+@misc{decode2026qwen35saes,
+  author       = {Chanin, David and Lin, Johnny},
+  title        = {{Qwen-3.5} Sparse Autoencoders},
+  year         = {2026},
+  organization = {Decode Research},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/decoderesearch/qwen-3.5-saes}}
+}
+
+% VERBATIM: Qwen/SAE-Res-Qwen3.5-9B-Base-W64K-L0_100 and Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_100
+@misc{qwen_scope,
+      title={{Qwen-Scope}: Turning Sparse Features into Development Tools for Large Language Models},
+      author={Boyi Deng and Xu Wang and Yaoning Wang and Yu Wan and Yubo Ma and Baosong Yang and Haoran Wei and Jialong Tang and Huan Lin and Ruize Gao and Tianhao Li and Qian Cao and Xuancheng Ren and Xiaodong Deng and An Yang and Fei Huang and Dayiheng Liu and Jingren Zhou},
+      year={2026},
+      eprint={2605.11887},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2605.11887},
+}
+
+% WRITTEN: google/gemma-scope-2-27b-pt. The card links only the PDF (no BibTeX, no date). Check the year.
+@misc{gemmascope2,
+    title        = {{Gemma Scope 2} Technical Paper},
+    author       = {{Google DeepMind}},
+    howpublished = {\url{https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/Gemma_Scope_2_Technical_Paper.pdf}},
+    note         = {SAEs: \url{https://huggingface.co/google/gemma-scope-2-27b-pt}}
+}
+
+% WRITTEN: andyrdt/saes-gpt-oss-20b and andyrdt/saes-llama-3.1-8b-instruct. The READMEs ask for no citation.
+@misc{arditi_saes_gptoss20b,
+    title        = {Residual stream {SAEs} for gpt-oss-20b},
+    author       = {Arditi, Andy},
+    publisher    = {Hugging Face},
+    howpublished = {\url{https://huggingface.co/andyrdt/saes-gpt-oss-20b}}
+}
+@misc{arditi_saes_llama31_8b_it,
+    title        = {Residual stream {SAEs} for {Llama-3.1-8B-Instruct}},
+    author       = {Arditi, Andy},
+    publisher    = {Hugging Face},
+    howpublished = {\url{https://huggingface.co/andyrdt/saes-llama-3.1-8b-instruct}}
+}
+
+% WRITTEN: adamkarvonen/qwen3-14b-saes. The README asks for no citation.
+@misc{karvonen_qwen3_14b_saes,
+    title        = {{BatchTopK} {SAEs} for {Qwen3-14B}},
+    author       = {Karvonen, Adam},
+    publisher    = {Hugging Face},
+    howpublished = {\url{https://huggingface.co/adamkarvonen/qwen3-14b-saes}}
+}
+
+% ---------- SAE methods the READMEs link ----------
+% WRITTEN: arXiv IDs from the READMEs; titles and authors from general knowledge. Check them.
+@misc{bussmann2024batchtopk,
+    title         = {{BatchTopK} Sparse Autoencoders},
+    author        = {Bussmann, Bart and Leask, Patrick and Nanda, Neel},
+    year          = {2024},
+    eprint        = {2412.06410},
+    archivePrefix = {arXiv},
+    url           = {https://arxiv.org/abs/2412.06410}
+}
+@misc{bussmann2025matryoshka,
+    title         = {Learning Multi-Level Features with {Matryoshka} Sparse Autoencoders},
+    author        = {Bussmann, Bart and Nabeshima, Noa and Karvonen, Adam and Nanda, Neel},
+    year          = {2025},
+    eprint        = {2503.17547},
+    archivePrefix = {arXiv},
+    url           = {https://arxiv.org/abs/2503.17547}
+}
+
+
+% ===== Round 2 from the agent (methods_harness_models.bib) =====
+% VERBATIM: <url>  = BibTeX copied exactly from the official page named (arXiv "Export BibTeX", paper page, model card, README); cite keys may be renamed for readability, noted per entry.
+% WRITTEN: <url(s)>; <notes> = entry assembled by hand from the official page's title/author/date/URL; fields to double-check are listed in the comment.
+% Nothing below is filled in from memory unless the comment says "from memory, not verified". Retrieved 2026-12-04.
+
+% ---------- Methods ----------
+
+% VERBATIM: https://arxiv.org/bibtex/2402.03300 (arXiv Export BibTeX; cite key renamed from shao2024deepseekmathpushinglimitsmathematical). GRPO is introduced in this paper.
+@misc{shao2024deepseekmath,
+      title={DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models}, 
+      author={Zhihong Shao and Peiyi Wang and Qihao Zhu and Runxin Xu and Junxiao Song and Xiao Bi and Haowei Zhang and Mingchuan Zhang and Y. K. Li and Y. Wu and Daya Guo},
+      year={2024},
+      eprint={2402.03300},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2402.03300}, 
+}
+
+% VERBATIM: https://arxiv.org/bibtex/2106.09685 (cite key renamed from hu2021loralowrankadaptationlarge)
+@misc{hu2021lora,
+      title={LoRA: Low-Rank Adaptation of Large Language Models}, 
+      author={Edward J. Hu and Yelong Shen and Phillip Wallis and Zeyuan Allen-Zhu and Yuanzhi Li and Shean Wang and Lu Wang and Weizhu Chen},
+      year={2021},
+      eprint={2106.09685},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2106.09685}, 
+}
+
+% ---------- SAE methods ----------
+
+% VERBATIM: https://arxiv.org/bibtex/2309.08600 (cite key renamed from cunningham2023sparseautoencodershighlyinterpretable)
+@misc{cunningham2023sae,
+      title={Sparse Autoencoders Find Highly Interpretable Features in Language Models}, 
+      author={Hoagy Cunningham and Aidan Ewart and Logan Riggs and Robert Huben and Lee Sharkey},
+      year={2023},
+      eprint={2309.08600},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2309.08600}, 
+}
+
+% VERBATIM: https://transformer-circuits.pub/2023/monosemantic-features/index.html (the page's own "Citation Information" block; key unchanged)
+@article{bricken2023monosemanticity,
+   title={Towards Monosemanticity: Decomposing Language Models With Dictionary Learning},
+   author={Bricken, Trenton and Templeton, Adly and Batson, Joshua and Chen, Brian and Jermyn, Adam and Conerly, Tom and Turner, Nick and Anil, Cem and Denison, Carson and Askell, Amanda and Lasenby, Robert and Wu, Yifan and Kravec, Shauna and Schiefer, Nicholas and Maxwell, Tim and Joseph, Nicholas and Hatfield-Dodds, Zac and Tamkin, Alex and Nguyen, Karina and McLean, Brayden and Burke, Josiah E and Hume, Tristan and Carter, Shan and Henighan, Tom and Olah, Christopher},
+   year={2023},
+   journal={Transformer Circuits Thread},
+   note={https://transformer-circuits.pub/2023/monosemantic-features/index.html}
+}
+
+% VERBATIM: https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html (the page's own "Citation Information" block; key unchanged)
+@article{templeton2024scaling,
+   title={Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet},
+   author={Templeton, Adly and Conerly, Tom and Marcus, Jonathan and Lindsey, Jack and Bricken, Trenton and Chen, Brian and Pearce, Adam and Citro, Craig and Ameisen, Emmanuel and Jones, Andy and Cunningham, Hoagy and Turner, Nicholas L and McDougall, Callum and MacDiarmid, Monte and Freeman, C. Daniel and Sumers, Theodore R. and Rees, Edward and Batson, Joshua and Jermyn, Adam and Carter, Shan and Olah, Chris and Henighan, Tom},
+   year={2024},
+   journal={Transformer Circuits Thread},
+   url={https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html}
+}
+
+% VERBATIM: https://arxiv.org/bibtex/2406.04093 (TopK SAEs; cite key renamed from gao2024scalingevaluatingsparseautoencoders)
+@misc{gao2024topksae,
+      title={Scaling and evaluating sparse autoencoders}, 
+      author={Leo Gao and Tom Dupré la Tour and Henk Tillman and Gabriel Goh and Rajan Troll and Alec Radford and Ilya Sutskever and Jan Leike and Jeffrey Wu},
+      year={2024},
+      eprint={2406.04093},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2406.04093}, 
+}
+
+% VERBATIM: https://arxiv.org/bibtex/2407.14435 (JumpReLU SAEs; cite key renamed from rajamanoharan2024jumpingaheadimprovingreconstruction)
+@misc{rajamanoharan2024jumprelu,
+      title={Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders}, 
+      author={Senthooran Rajamanoharan and Tom Lieberum and Nicolas Sonnerat and Arthur Conmy and Vikrant Varma and János Kramár and Neel Nanda},
+      year={2024},
+      eprint={2407.14435},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2407.14435}, 
+}
+
+% ---------- Interpretability scoring ----------
+
+% VERBATIM: https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html (the paper page's own "BibTeX Citation" block; whitespace in author field collapsed, key unchanged)
+@misc{bills2023language,
+   title={Language models can explain neurons in language models},
+   author={Bills, Steven and Cammarata, Nick and Mossing, Dan and Tillman, Henk and Gao, Leo and Goh, Gabriel and Sutskever, Ilya and Leike, Jan and Wu, Jeff and Saunders, William},
+   year={2023},
+   howpublished = {\url{https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html}}
+}
+
+% ---------- Harness ----------
+
+% WRITTEN: https://github.com/earendil-works/pi ; https://github.com/earendil-works/pi/releases/tag/v1.4.0 ; packages/coding-agent/package.json at tag v1.4.0
+%   No CITATION.cff or BibTeX anywhere in the repo at v1.4.0 (checked the full tree). Author = package.json "author" and LICENSE copyright (Mario Zechner);
+%   the repo now lives under the Earendil org (badlogic/pi-mono redirects here). Release v1.4.0 published 2026-10-21. Check: whether to credit "Earendil" as organization too.
+@software{zechner2026pi,
+   author = {Zechner, Mario},
+   title = {Pi: a minimal, extensible coding agent harness},
+   year = {2026},
+   month = oct,
+   version = {1.4.0},
+   url = {https://github.com/earendil-works/pi/releases/tag/v1.4.0},
+   note = {npm package \texttt{@earendil-works/pi-coding-agent} v1.4.0, released 2026-10-21; repository \url{https://github.com/earendil-works/pi}}
+}
+
+% VERBATIM: https://github.com/harbor-framework/harbor#citation (README BibTeX; identical to CITATION.cff preferred-citation). Cite key renamed from Harbor_Framework,
+%   and a note field ADDED by us (not in the original) for the pinned version: harbor==0.25.0 on PyPI (uploaded 2026-10-25). The DOI is Zenodo's concept DOI
+%   (resolves to latest); a version-specific DOI for v0.25.0 can be taken from the Zenodo record if wanted. Repo moved from laude-institute/harbor.
+@software{harbor2026,
+author = {{Harbor Framework Team}},
+title = {{Harbor: A framework for evaluating and optimizing agents and models in container environments}},
+year = {2026},
+doi = {10.5281/zenodo.20953922},
+url = {https://doi.org/10.5281/zenodo.20953922},
+note = {Version 0.25.0 (PyPI \texttt{harbor==0.25.0})}
+}
+
+% ---------- Trained model ----------
+
+% VERBATIM: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017 (model card "Citation" block; identical block on https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash). Key unchanged.
+%   This is the technical report: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf (not on arXiv as far as found).
+%   The Fireworks id deepseek-v4p1-flash-1017 = DeepSeek-V4.1-Flash-1017, a minor update released 2026-10-17 (https://api-docs.deepseek.com/news/news261017);
+%   base V4.1-Flash released 2026-09-10 (https://api-docs.deepseek.com/news/news260910). Consider citing the 1017 card separately (entry below).
+@misc{deepseekai2026deepseekv41flash,
+      title={DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression},
+      author={DeepSeek-AI},
+      year={2026},
+}
+
+% WRITTEN: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017 ; https://api-docs.deepseek.com/news/news261017 (title of the release note; HF repo created 2026-10-17). Check: optional, only if the specific checkpoint must be cited.
+@misc{deepseekai2026v41flash1017,
+   author = {{DeepSeek-AI}},
+   title = {{DeepSeek-V4.1-Flash-1017}},
+   year = {2026},
+   month = oct,
+   howpublished = {\url{https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017}},
+   note = {Model card; release note ''DeepSeek-V4.1-Flash-1017: Wish-Driven Programming Made Real'', \url{https://api-docs.deepseek.com/news/news261017}}
+}
+
+% ---------- Judge ----------
+
+% VERBATIM: https://arxiv.org/bibtex/2602.15763 (key unchanged). The GLM-5.3-Flash model card (https://huggingface.co/zai-org/GLM-5.3-Flash) says to cite this GLM-5 report;
+%   its README copy of the block has an extra "GLM-5-Team and : and" author artifact, so the arXiv export is used. No GLM-5.3-specific report exists as far as found.
+@misc{glm5team2026glm5vibecodingagentic,
+      title={GLM-5: from Vibe Coding to Agentic Engineering}, 
+      author={GLM-5-Team and Aohan Zeng and Xin Lv and Zhenyu Hou and Zhengxiao Du and Qinkai Zheng and Bin Chen and Da Yin and Chendi Ge and Chenghua Huang and Chengxing Xie and Chenzheng Zhu and Congfeng Yin and Cunxiang Wang and Gengzheng Pan and Hao Zeng and Haoke Zhang and Haoran Wang and Huilong Chen and Jiajie Zhang and Jian Jiao and Jiaqi Guo and Jingsen Wang and Jingzhao Du and Jinzhu Wu and Kedong Wang and Lei Li and Lin Fan and Lucen Zhong and Mingdao Liu and Mingming Zhao and Pengfan Du and Qian Dong and Rui Lu and Shuang-Li and Shulin Cao and Song Liu and Ting Jiang and Xiaodong Chen and Xiaohan Zhang and Xuancheng Huang and Xuezhen Dong and Yabo Xu and Yao Wei and Yifan An and Yilin Niu and Yitong Zhu and Yuanhao Wen and Yukuo Cen and Yushi Bai and Zhongpei Qiao and Zihan Wang and Zikang Wang and Zilin Zhu and Ziqiang Liu and Zixuan Li and Bojie Wang and Bosi Wen and Can Huang and Changpeng Cai and Chao Yu and Chen Li and Chengwei Hu and Chenhui Zhang and Dan Zhang and Daoyan Lin and Dayong Yang and Di Wang and Ding Ai and Erle Zhu and Fangzhou Yi and Feiyu Chen and Guohong Wen and Hailong Sun and Haisha Zhao and Haiyi Hu and Hanchen Zhang and Hanrui Liu and Hanyu Zhang and Hao Peng and Hao Tai and Haobo Zhang and He Liu and Hongwei Wang and Hongxi Yan and Hongyu Ge and Huan Liu and Huanpeng Chu and Jia'ni Zhao and Jiachen Wang and Jiajing Zhao and Jiamin Ren and Jiapeng Wang and Jiaxin Zhang and Jiayi Gui and Jiayue Zhao and Jijie Li and Jing An and Jing Li and Jingwei Yuan and Jinhua Du and Jinxin Liu and Junkai Zhi and Junwen Duan and Kaiyue Zhou and Kangjian Wei and Ke Wang and Keyun Luo and Laiqiang Zhang and Leigang Sha and Liang Xu and Lindong Wu and Lintao Ding and Lu Chen and Minghao Li and Nianyi Lin and Pan Ta and Qiang Zou and Rongjun Song and Ruiqi Yang and Shangqing Tu and Shangtong Yang and Shaoxiang Wu and Shengyan Zhang and Shijie Li and Shuang Li and Shuyi Fan and Wei Qin and Wei Tian and Weining Zhang and Wenbo Yu and Wenjie Liang and Xiang Kuang and Xiangmeng Cheng and Xiangyang Li and Xiaoquan Yan and Xiaowei Hu and Xiaoying Ling and Xing Fan and Xingye Xia and Xinyuan Zhang and Xinze Zhang and Xirui Pan and Xu Zou and Xunkai Zhang and Yadi Liu and Yandong Wu and Yanfu Li and Yidong Wang and Yifan Zhu and Yijun Tan and Yilin Zhou and Yiming Pan and Ying Zhang and Yinpei Su and Yipeng Geng and Yong Yan and Yonglin Tan and Yuean Bi and Yuhan Shen and Yuhao Yang and Yujiang Li and Yunan Liu and Yunqing Wang and Yuntao Li and Yurong Wu and Yutao Zhang and Yuxi Duan and Yuxuan Zhang and Zezhen Liu and Zhengtao Jiang and Zhenhe Yan and Zheyu Zhang and Zhixiang Wei and Zhuo Chen and Zhuoer Feng and Zijun Yao and Ziwei Chai and Ziyuan Wang and Zuzhou Zhang and Bin Xu and Minlie Huang and Hongning Wang and Juanzi Li and Yuxiao Dong and Jie Tang},
+      year={2026},
+      eprint={2602.15763},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2602.15763}, 
+}
+
+
+% WRITTEN: https://huggingface.co/zai-org/GLM-5.3-Flash (HF repo created 2026-08-25); blog https://z.ai/blog/glm-5.3-flash (not opened). Check: month/date of release from the blog.
+@misc{zai2026glm53flash,
+   author = {{Z.ai}},
+   title = {{GLM-5.3-Flash}},
+   year = {2026},
+   howpublished = {\url{https://huggingface.co/zai-org/GLM-5.3-Flash}},
+   note = {Model card. See also \url{https://z.ai/blog/glm-5.3-flash}}
+}
+
+% ---------- Evaluated models ----------
+
+% WRITTEN: https://www.anthropic.com/system-cards (index: "Claude Opus 5.5", September 2026); https://www.anthropic.com/claude-opus-5-5-system-card (redirects to PDF whose
+%   metadata title is "Claude Opus 5.5 System Card"). No citation block offered. Check: exact day 2026-09-22 is from secondary coverage and Anthropic's launch, not read off the PDF.
+@techreport{anthropic2026opus55,
+   author = {{Anthropic}},
+   title = {{Claude Opus 5.5 System Card}},
+   institution = {Anthropic},
+   year = {2026},
+   month = sep,
+   url = {https://www.anthropic.com/claude-opus-5-5-system-card}
+}
+
+% WRITTEN: https://www.anthropic.com/system-cards ("Claude Sonnet 5.5", September 2026); https://www.anthropic.com/claude-sonnet-5-5-system-card (PDF title "Claude Sonnet 5.5 System Card").
+%   Check: day (2026-09-28 per secondary coverage only).
+@techreport{anthropic2026sonnet55,
+   author = {{Anthropic}},
+   title = {{Claude Sonnet 5.5 System Card}},
+   institution = {Anthropic},
+   year = {2026},
+   month = sep,
+   url = {https://www.anthropic.com/claude-sonnet-5-5-system-card}
+}
+
+% WRITTEN: https://www.anthropic.com/system-cards ("Claude Haiku 5.5", October 2026); https://www.anthropic.com/claude-haiku-5-5-system-card (PDF title "Claude Haiku 5.5 System Card").
+%   Check: day (2026-10-07 per secondary coverage only).
+@techreport{anthropic2026haiku55,
+   author = {{Anthropic}},
+   title = {{Claude Haiku 5.5 System Card}},
+   institution = {Anthropic},
+   year = {2026},
+   month = oct,
+   url = {https://www.anthropic.com/claude-haiku-5-5-system-card}
+}
+
+% WRITTEN: https://www.anthropic.com/system-cards ("Claude Fable 5.2 and Mythos 5.2", November 2026); https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card
+%   (PDF title "Claude Fable 5.2 & Claude Mythos 5.2 System Card" -- one joint card). Check: day (2026-11-09 per secondary coverage only).
+@techreport{anthropic2026fable52,
+   author = {{Anthropic}},
+   title = {{Claude Fable 5.2 \& Claude Mythos 5.2 System Card}},
+   institution = {Anthropic},
+   year = {2026},
+   month = nov,
+   url = {https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card}
+}
+
+% WRITTEN: https://deploymentsafety.openai.com/gpt-6-2-astra-sol (page title "GPT-6.2 System Card", dated November 17, 2026; one joint card for Astra and Sol; PDF at
+%   https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf); launch post https://openai.com/index/introducing-gpt-6-2-astra-sol. No citation block found
+%   (page was only partially read; its References section not checked). Cite this one entry for both GPT-6.2 Sol and GPT-6.2 Astra.
+@techreport{openai2026gpt62,
+   author = {{OpenAI}},
+   title = {{GPT-6.2 System Card}},
+   institution = {OpenAI},
+   year = {2026},
+   month = nov,
+   url = {https://deploymentsafety.openai.com/gpt-6-2-astra-sol},
+   note = {Covers GPT-6.2 Astra and GPT-6.2 Sol. Published 2026-11-17}
+}
+
+% WRITTEN: https://deepmind.google/models/model-cards/gemini-4-carbon/ (heading "Gemini 4 Carbon", published 10 November 2026; no citation block; no technical report --
+%   architecture/training defer to the Gemini 4 Argon card). Safety & Security Report: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf
+@misc{gdm2026gemini4carbon,
+   author = {{Google DeepMind}},
+   title = {{Gemini 4 Carbon Model Card}},
+   year = {2026},
+   month = nov,
+   howpublished = {\url{https://deepmind.google/models/model-cards/gemini-4-carbon/}},
+   note = {Published 2026-11-10}
+}
+
+% WRITTEN: https://deepmind.google/models/model-cards/gemini-4-neon/ (heading "Gemini 4 Neon", published 18 November 2026; no citation block; card defers most sections
+%   to the Gemini 4 Carbon card). PDF: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Neon-Model-Card.pdf ;
+%   Safety report: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf
+@misc{gdm2026gemini4neon,
+   author = {{Google DeepMind}},
+   title = {{Gemini 4 Neon Model Card}},
+   year = {2026},
+   month = nov,
+   howpublished = {\url{https://deepmind.google/models/model-cards/gemini-4-neon/}},
+   note = {Published 2026-11-18}
+}
+
+% VERBATIM: https://arxiv.org/bibtex/2507.06261 (cite key renamed from comanici2025gemini25pushingfrontier; author list is very long, kept as exported).
+%   CHECK: the abstract only names "Gemini 2.0 Flash and Flash-Lite"; v6 of the report mentions "Gemini 2.5 Flash-Lite" just twice. Pair it with the model card entry below. Author list trimmed to "Gemini Team" (the arXiv entry lists every author).
+@misc{comanici2025gemini25,
+      title={Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities}, 
+      author={{Gemini Team}},
+      year={2025},
+      eprint={2507.06261},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2507.06261}, 
+}
+
+
+% WRITTEN: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf (header "published/updated JUL 22, 2025" per search snippet;
+%   DeepMind model-cards hub reportedly lists "Updated 26 September 2025"). PDF not opened directly. Check: date to use.
+@misc{gdm2025gemini25flashlite,
+   author = {{Google DeepMind}},
+   title = {{Gemini 2.5 Flash-Lite Model Card}},
+   year = {2025},
+   howpublished = {\url{https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf}}
+}
+
+% WRITTEN: https://www.kimi.com/blog/kimi-k3-1-pro ("Introducing Kimi K3.1 Pro"; no author or date on the page; asset filenames suggest 2026-10-23) and
+%   https://huggingface.co/moonshotai/Kimi-K3.1-Pro (HF repo created 2026-11-02; card links the blog, has no citation block). No technical report found.
+%   Check: exact release date (secondary sources say Oct 23 or 24, 2026).
+@misc{moonshot2026kimik31pro,
+   author = {{Moonshot AI}},
+   title = {{Introducing Kimi K3.1 Pro}},
+   year = {2026},
+   month = oct,
+   howpublished = {\url{https://www.kimi.com/blog/kimi-k3-1-pro}},
+   note = {Model weights and card: \url{https://huggingface.co/moonshotai/Kimi-K3.1-Pro}}
+}
+
+
+@misc{lambert2024tulu3,
+  title         = {T{\"u}lu 3: Pushing Frontiers in Open Language Model Post-Training},
+  author        = {Lambert, Nathan and Morrison, Jacob and Pyatkin, Valentina and Huang, Shengyi and Ivison, Hamish and Brahman, Faeze and others},
+  year          = {2024},
+  eprint        = {2411.15124},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+@misc{deepseekai2025r1,
+  title         = {DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning},
+  author        = {{DeepSeek-AI}},
+  year          = {2025},
+  eprint        = {2501.12948},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+
+@misc{betley2025emergent,
+  title         = {Emergent Misalignment: Narrow finetuning can produce broadly misaligned {LLMs}},
+  author        = {Betley, Jan and Tan, Daniel and Warncke, Niels and Sztyber-Betley, Anna and Bao, Xuchan and Soto, Mart{\'i}n and Labenz, Nathan and Evans, Owain},
+  year          = {2025},
+  eprint        = {2502.17424},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+@inproceedings{wang2025persona,
+  title     = {Persona Features Control Emergent Misalignment},
+  author    = {Wang, Miles and Dupr{\'e} la Tour, Tom and Watkins, Olivia and Makelov, Aleksandar and Chi, Ryan A. and Miserendino, Samuel and Wang, Jeffrey and Rajaram, Achyuta and Heidecke, Johannes and Patwardhan, Tejal and Mossing, Dan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  note      = {arXiv:2506.19823}
+}
+
+@misc{lieberum2024gemmascope,
+  title         = {Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2},
+  author        = {Lieberum, Tom and Rajamanoharan, Senthooran and Conmy, Arthur and Smith, Lewis and Sonnerat, Nicolas and Varma, Vikrant and Kram{\'a}r, J{\'a}nos and Dragan, Anca and Shah, Rohin and Nanda, Neel},
+  year          = {2024},
+  eprint        = {2408.05147},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+
+@misc{xai2026grok47,
+  title        = {Grok 4.7 Model Card},
+  author       = {{xAI}},
+  year         = {2026},
+  month        = sep,
+  howpublished = {\url{https://media.x.ai/v1/website/4p7card-5eccc980.pdf}},
+  note         = {Released September 21, 2026}
+}
+
+
+@misc{openai2024gpt4omini,
+  title        = {{GPT-4o mini}: advancing cost-efficient intelligence},
+  author       = {{OpenAI}},
+  year         = {2024},
+  month        = jul,
+  howpublished = {\url{https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/}},
+  note         = {Released July 18, 2024}
+}
+
+
+@misc{stepfun2026step5,
+  title        = {Step 5 Preview},
+  author       = {{StepFun}},
+  year         = {2026},
+  howpublished = {\url{https://huggingface.co/stepfun-ai/Step-5-Preview}},
+  note         = {Model card}
+}
+
+
+@misc{lin2023neuronpedia,
+  title  = {Neuronpedia: Interactive Reference and Tooling for Analyzing Neural Networks},
+  author = {Lin, Johnny},
+  year   = {2023},
+  note   = {Software available from neuronpedia.org},
+  url    = {https://www.neuronpedia.org}
+}
+
+
+@misc{fireworks2026trainingapi,
+  title        = {Fireworks Training API},
+  author       = {{Fireworks AI}},
+  year         = {2026},
+  howpublished = {\url{https://docs.fireworks.ai/fine-tuning/training-api/introduction}},
+  note         = {Documentation}
+}

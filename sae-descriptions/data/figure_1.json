@@ -1,0 +1,137 @@
+{
+  "figure": 1,
+  "label": "fig:sae-heldout-cost-score",
+  "image_in_tex": "SAE held-out cost vs score v12.png",
+  "caption": "Mean grade on the held-out sparse autoencoder feature-description problems (graded by GLM-5.3-flash [zai2026glm53flash, glm5team2026glm5vibecodingagentic]) against cost per description (log scale). All models run at maximum reasoning effort. Fine-tune is the base DeepSeek V4.1 Flash 1017 [deepseekai2026deepseekv41flash, deepseekai2026v41flash1017] after our training. Models: Claude Opus 5.5 [anthropic2026opus55], Claude Sonnet 5.5 [anthropic2026sonnet55], Claude Haiku 5.5 [anthropic2026haiku55], Claude Fable 5.2 [anthropic2026fable52], GPT-6.2 Sol and Astra [openai2026gpt62], Gemini 4 Carbon [gdm2026gemini4carbon] and Neon [gdm2026gemini4neon], Kimi K3.1 Pro [moonshot2026kimik31pro], Grok 4.7 [xai2026grok47], and StepFun Step 5 [stepfun2026step5]. The lines show the best score available at or below each price, with and without our model.",
+  "caption_note": "Bracketed keys are \\citep{} commands; they render as numbered references with plainnat.",
+  "points": [
+    {
+      "name": "GPT-6.2 Astra",
+      "score": 0.546,
+      "cost_usd_per_description": 0.4,
+      "open_weight": false,
+      "ours": false
+    },
+    {
+      "name": "Claude Fable 5.2",
+      "score": 0.545,
+      "cost_usd_per_description": 2.18,
+      "open_weight": false,
+      "ours": false
+    },
+    {
+      "name": "Claude Opus 5.5",
+      "score": 0.538,
+      "cost_usd_per_description": 0.185,
+      "open_weight": false,
+      "ours": false
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "score": 0.524,
+      "cost_usd_per_description": 0.1446,
+      "open_weight": false,
+      "ours": false
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "score": 0.518,
+      "cost_usd_per_description": 1.0425,
+      "open_weight": false,
+      "ours": false
+    },
+    {
+      "name": "Fine-tune",
+      "score": 0.516,
+      "cost_usd_per_description": 0.0472,
+      "open_weight": false,
+      "ours": true
+    },
+    {
+      "name": "Claude Sonnet 5.5",
+      "score": 0.513,
+      "cost_usd_per_description": 0.3947,
+      "open_weight": false,
+      "ours": false
+    },
+    {
+      "name": "Kimi K3.1 Pro",
+      "score": 0.509,
+      "cost_usd_per_description": 0.0994,
+      "open_weight": true,
+      "ours": false
+    },
+    {
+      "name": "DeepSeek base",
+      "score": 0.489,
+      "cost_usd_per_description": 0.0494,
+      "open_weight": true,
+      "ours": false
+    },
+    {
+      "name": "Claude Haiku 5.5",
+      "score": 0.477,
+      "cost_usd_per_description": 0.0102,
+      "open_weight": false,
+      "ours": false
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "score": 0.475,
+      "cost_usd_per_description": 0.8683,
+      "open_weight": false,
+      "ours": false
+    },
+    {
+      "name": "Grok 4.7",
+      "score": 0.488,
+      "cost_usd_per_description": 0.335,
+      "open_weight": false,
+      "ours": false
+    },
+    {
+      "name": "StepFun Step 5",
+      "score": 0.47,
+      "cost_usd_per_description": 0.031,
+      "open_weight": true,
+      "ours": false
+    }
+  ],
+  "frontier_before_our_model": {
+    "points_in_order": [
+      "Claude Haiku 5.5",
+      "DeepSeek base",
+      "Kimi K3.1 Pro",
+      "GPT-6.2 Sol",
+      "Claude Opus 5.5",
+      "GPT-6.2 Astra"
+    ],
+    "style": "step, where=post, extended flat to $3.50; dotted gray #9aa3ad"
+  },
+  "frontier_with_our_model": {
+    "points_in_order": [
+      "Claude Haiku 5.5",
+      "Fine-tune",
+      "GPT-6.2 Sol",
+      "Claude Opus 5.5",
+      "GPT-6.2 Astra"
+    ],
+    "style": "step, where=post, extended flat to $3.50; solid #8fb98f, 2.6 px"
+  },
+  "axes": {
+    "x": "Cost per description (USD, log scale), range 0.007 to 3.5, ticks $0.01 $0.03 $0.10 $0.30 $1.00 $3.00",
+    "y": "Score, range 0.45 to 0.60"
+  },
+  "marker_style": {
+    "closed": "filled circle #1f5c1f",
+    "open_weight": "hollow circle, #1f5c1f edge",
+    "ours": "hollow star #1f5c1f, large, bold label, curved arrow from DeepSeek base to Fine-tune"
+  },
+  "legend": [
+    "Best score at each price, before our model",
+    "Best score at each price, with our model",
+    "Open-weight model",
+    "Closed model",
+    "Our fine-tune"
+  ]
+}

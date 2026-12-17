@@ -1,0 +1,656 @@
+{
+ "fig1": {
+  "figure": 1,
+  "label": "fig:sae-heldout-cost-score",
+  "image_in_tex": "SAE held-out cost vs score v12.png",
+  "caption": "Mean grade on the held-out sparse autoencoder feature-description problems (graded by GLM-5.3-flash [zai2026glm53flash, glm5team2026glm5vibecodingagentic]) against cost per description (log scale). All models run at maximum reasoning effort. Fine-tune is the base DeepSeek V4.1 Flash 1017 [deepseekai2026deepseekv41flash, deepseekai2026v41flash1017] after our training. Models: Claude Opus 5.5 [anthropic2026opus55], Claude Sonnet 5.5 [anthropic2026sonnet55], Claude Haiku 5.5 [anthropic2026haiku55], Claude Fable 5.2 [anthropic2026fable52], GPT-6.2 Sol and Astra [openai2026gpt62], Gemini 4 Carbon [gdm2026gemini4carbon] and Neon [gdm2026gemini4neon], Kimi K3.1 Pro [moonshot2026kimik31pro], Grok 4.7 [xai2026grok47], and StepFun Step 5 [stepfun2026step5]. The lines show the best score available at or below each price, with and without our model.",
+  "caption_note": "Bracketed keys are \\citep{} commands; they render as numbered references with plainnat.",
+  "points": [
+   {
+    "name": "GPT-6.2 Astra",
+    "score": 0.546,
+    "cost_usd_per_description": 0.4,
+    "open_weight": false,
+    "ours": false
+   },
+   {
+    "name": "Claude Fable 5.2",
+    "score": 0.545,
+    "cost_usd_per_description": 2.18,
+    "open_weight": false,
+    "ours": false
+   },
+   {
+    "name": "Claude Opus 5.5",
+    "score": 0.538,
+    "cost_usd_per_description": 0.185,
+    "open_weight": false,
+    "ours": false
+   },
+   {
+    "name": "GPT-6.2 Sol",
+    "score": 0.524,
+    "cost_usd_per_description": 0.1446,
+    "open_weight": false,
+    "ours": false
+   },
+   {
+    "name": "Gemini 4 Carbon",
+    "score": 0.518,
+    "cost_usd_per_description": 1.0425,
+    "open_weight": false,
+    "ours": false
+   },
+   {
+    "name": "Fine-tune",
+    "score": 0.516,
+    "cost_usd_per_description": 0.0472,
+    "open_weight": false,
+    "ours": true
+   },
+   {
+    "name": "Claude Sonnet 5.5",
+    "score": 0.513,
+    "cost_usd_per_description": 0.3947,
+    "open_weight": false,
+    "ours": false
+   },
+   {
+    "name": "Kimi K3.1 Pro",
+    "score": 0.509,
+    "cost_usd_per_description": 0.0994,
+    "open_weight": true,
+    "ours": false
+   },
+   {
+    "name": "DeepSeek base",
+    "score": 0.489,
+    "cost_usd_per_description": 0.0494,
+    "open_weight": true,
+    "ours": false
+   },
+   {
+    "name": "Claude Haiku 5.5",
+    "score": 0.477,
+    "cost_usd_per_description": 0.0102,
+    "open_weight": false,
+    "ours": false
+   },
+   {
+    "name": "Gemini 4 Neon",
+    "score": 0.475,
+    "cost_usd_per_description": 0.8683,
+    "open_weight": false,
+    "ours": false
+   },
+   {
+    "name": "Grok 4.7",
+    "score": 0.488,
+    "cost_usd_per_description": 0.335,
+    "open_weight": false,
+    "ours": false
+   },
+   {
+    "name": "StepFun Step 5",
+    "score": 0.47,
+    "cost_usd_per_description": 0.031,
+    "open_weight": true,
+    "ours": false
+   }
+  ],
+  "frontier_before_our_model": {
+   "points_in_order": [
+    "Claude Haiku 5.5",
+    "DeepSeek base",
+    "Kimi K3.1 Pro",
+    "GPT-6.2 Sol",
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra"
+   ],
+   "style": "step, where=post, extended flat to $3.50; dotted gray #9aa3ad"
+  },
+  "frontier_with_our_model": {
+   "points_in_order": [
+    "Claude Haiku 5.5",
+    "Fine-tune",
+    "GPT-6.2 Sol",
+    "Claude Opus 5.5",
+    "GPT-6.2 Astra"
+   ],
+   "style": "step, where=post, extended flat to $3.50; solid #8fb98f, 2.6 px"
+  },
+  "axes": {
+   "x": "Cost per description (USD, log scale), range 0.007 to 3.5, ticks $0.01 $0.03 $0.10 $0.30 $1.00 $3.00",
+   "y": "Score, range 0.45 to 0.60"
+  },
+  "marker_style": {
+   "closed": "filled circle #1f5c1f",
+   "open_weight": "hollow circle, #1f5c1f edge",
+   "ours": "hollow star #1f5c1f, large, bold label, curved arrow from DeepSeek base to Fine-tune"
+  },
+  "legend": [
+   "Best score at each price, before our model",
+   "Best score at each price, with our model",
+   "Open-weight model",
+   "Closed model",
+   "Our fine-tune"
+  ]
+ },
+ "fig2": {
+  "figure": 2,
+  "label": "fig:visit-contrasts",
+  "caption": "How descriptions changed from the untrained to the trained model, for three training problems. In each problem, the trained description names the condition that separates firing from look-alike tokens (bold). The bracketed number in each description box is that single description's score. The green numbers under each feature are the mean score over rollouts at each point in training. Below each row are seed excerpts the agent saw, with the peak token highlighted, plus near-miss controls from the grader panel. A near-miss is a look-alike excerpt that fits the untrained description but on which the feature does not fire at all (activation = 0.00). A good description should predict these as zero. Every number on the right of the seed excerpts is the raw SAE activation of the highlighted token, not a description score.",
+  "columns": [
+   "Feature",
+   "Untrained",
+   "Trained"
+  ],
+  "styling_in_tex": {
+   "untrained_box": "gray!60 frame, gray!8 fill",
+   "trained_box": "teal!70!black frame, teal!8 fill",
+   "peak_token": "yellow!60 highlight",
+   "training_means_color": "teal!70!black",
+   "near_miss_label": "red!60!black italic 'near-miss:'",
+   "note": "gray!70!black italic"
+  },
+  "rows": [
+   {
+    "model": "OLMo 3 7B",
+    "layer": 16,
+    "feature": 48041,
+    "training_means": [
+     0.37,
+     0.52
+    ],
+    "untrained": {
+     "text": "Fires on short alphanumeric fragments in technical identifiers/values: mid-word code pieces, URL/version components, IDs, timestamps, numeric strings (e.g. vpc, m1d, 264, 33); weak on plain prose.",
+     "bold": [],
+     "score": 0.34
+    },
+    "trained": {
+     "text": "Fires on later copies of a token/string repeated earlier in the document—especially identifiers, numbers, URLs, versions, timestamps and addresses—when it matches/completes earlier prefix. First weak.",
+     "bold": [
+      "First weak."
+     ],
+     "score": 0.6
+    },
+    "excerpts": [
+     {
+      "segments": [
+       {
+        "text": "moment(\"2021-04-06 21:49:33 +0000\", …) (2021-04-06 21:49:",
+        "highlight": false
+       },
+       {
+        "text": "33",
+        "highlight": true
+       },
+       {
+        "text": " UTC)",
+        "highlight": false
+       }
+      ],
+      "monospace": true,
+      "activation": 1.27,
+      "near_miss": false
+     },
+     {
+      "segments": [
+       {
+        "text": "2-350-1.1-c1-0-1 … Elliptic curve ",
+        "highlight": false
+       },
+       {
+        "text": "350",
+        "highlight": true
+       },
+       {
+        "text": ".b Modular form 350.2.a.b",
+        "highlight": false
+       }
+      ],
+      "monospace": true,
+      "activation": 1.49,
+      "near_miss": false
+     },
+     {
+      "segments": [
+       {
+        "text": "…3PVKi",
+        "highlight": false
+       },
+       {
+        "text": "548",
+        "highlight": true
+       },
+       {
+        "text": "9WB8k3RusNzrfgUiqI3KY…",
+        "highlight": false
+       }
+      ],
+      "monospace": true,
+      "activation": 0.0,
+      "near_miss": true
+     }
+    ],
+    "note": "Each peak repeats a string seen earlier in the excerpt. The near-miss is a first occurrence. The untrained description predicts all three fire; the trained description predicts only the two seeds."
+   },
+   {
+    "model": "Qwen3.5-4B",
+    "layer": 3,
+    "feature": 57716,
+    "training_means": [
+     0.5,
+     0.65
+    ],
+    "untrained": {
+     "text": "Fires on the possessive clitic 's after a noun or name (friend's, author's), not contraction 's (it's/he's). Strongest for human possessors; weaker for plural/misused apostrophes (photo's, ADF's).",
+     "bold": [],
+     "score": 0.3
+    },
+    "trained": {
+     "text": "Fires on 's after a noun meant as a plural — nonstandard apostrophe plurals like ‘many friend's’, ‘Most American's’, ‘photo's’, ‘ADF's’, ‘VA's’. Weak on singular possessives (Obama's, it's).",
+     "bold": [
+      "Weak on singular possessives (Obama's, it's)."
+     ],
+     "score": 0.58
+    },
+    "excerpts": [
+     {
+      "segments": [
+       {
+        "text": "Over the years many friend",
+        "highlight": false
+       },
+       {
+        "text": "'s",
+        "highlight": true
+       },
+       {
+        "text": " and family members have advised me",
+        "highlight": false
+       }
+      ],
+      "monospace": false,
+      "activation": 0.78,
+      "near_miss": false
+     },
+     {
+      "segments": [
+       {
+        "text": "You're not alone. Most American",
+        "highlight": false
+       },
+       {
+        "text": "'s",
+        "highlight": true
+       },
+       {
+        "text": " refuse to believe it as well.",
+        "highlight": false
+       }
+      ],
+      "monospace": false,
+      "activation": 0.57,
+      "near_miss": false
+     },
+     {
+      "segments": [
+       {
+        "text": "He obtained via his wife",
+        "highlight": false
+       },
+       {
+        "text": "'s",
+        "highlight": true
+       },
+       {
+        "text": " dower the baronies of Rothes",
+        "highlight": false
+       }
+      ],
+      "monospace": false,
+      "activation": 0.0,
+      "near_miss": true
+     },
+     {
+      "segments": [
+       {
+        "text": "Mr. Reilly",
+        "highlight": false
+       },
+       {
+        "text": "'s",
+        "highlight": true
+       },
+       {
+        "text": " new responsibilities will include",
+        "highlight": false
+       }
+      ],
+      "monospace": false,
+      "activation": 0.0,
+      "near_miss": true
+     }
+    ],
+    "note": "The strongest seeds are plurals written with an apostrophe. The genuine possessives, which the untrained description is built around, do not fire."
+   },
+   {
+    "model": "Qwen3.5-27B",
+    "layer": 16,
+    "feature": 52877,
+    "training_means": [
+     0.31,
+     0.47
+    ],
+    "untrained": {
+     "text": "Fires at the boundary after an example/literal (for example, quotes, math, code, dates, lists). Highest on closing $$/$/``` and the following auxiliary/verb/conjunction/period; weak otherwise.",
+     "bold": [],
+     "score": 0.31
+    },
+    "trained": {
+     "text": "Fires just after a concrete example in a ‘for example/instance’ clause, as the prose resumes to explain, generalize or qualify it; often an aux verb (will/can/would/has) or closing $/$$/./code fence.",
+     "bold": [],
+     "score": 0.49
+    },
+    "excerpts": [
+     {
+      "segments": [
+       {
+        "text": "For example, the 8-element quaternion group",
+        "highlight": false
+       },
+       {
+        "text": " has",
+        "highlight": true
+       },
+       {
+        "text": " cycle graph shown at right.",
+        "highlight": false
+       }
+      ],
+      "monospace": false,
+      "activation": 2.74,
+      "near_miss": false
+     },
+     {
+      "segments": [
+       {
+        "text": "… 10 being Black Americans",
+        "highlight": false
+       },
+       {
+        "text": ".",
+        "highlight": true
+       },
+       {
+        "text": " This may be representative",
+        "highlight": false
+       }
+      ],
+      "monospace": false,
+      "activation": 3.16,
+      "near_miss": false
+     },
+     {
+      "segments": [
+       {
+        "text": "INSERT INTO `country",
+        "highlight": false
+       },
+       {
+        "text": "`",
+        "highlight": true
+       },
+       {
+        "text": " (`id`, `name`)",
+        "highlight": false
+       }
+      ],
+      "monospace": true,
+      "activation": 0.0,
+      "near_miss": true
+     }
+    ],
+    "note": "Neither seed closes math, code or a quote, so the untrained description's boundary reading misses them."
+   }
+  ]
+ },
+ "fig3": {
+  "figure": 3,
+  "label": "fig:neuronpedia-vs-ours",
+  "caption": "Neuronpedia's description vs. our trained model's description of the same feature, both scored by our grader (number in brackets). Below the descriptions, a seed excerpt with each token shaded by the feature's raw SAE activation (darker is stronger; unshaded tokens are exactly 0).",
+  "columns": [
+   "Feature",
+   "Neuronpedia",
+   "Our trained model"
+  ],
+  "styling_in_tex": {
+   "neuronpedia_box": "gray!60 frame, gray!8 fill",
+   "ours_box": "orange!80!black frame, orange!8 fill",
+   "token_shade": "orange!N"
+  },
+  "shading_note": "Shading values are the LaTeX colorbox intensities (orange!N, N = percent), not activations. The .tex has no per-token activation values except those quoted in the note text.",
+  "rows": [
+   {
+    "model": "OLMo 3 7B",
+    "layer": 16,
+    "feature": 48041,
+    "neuronpedia": {
+     "text": "email addresses, file names, or version numbers",
+     "bold": [],
+     "score": 0.25
+    },
+    "ours": {
+     "text": "Fires on later copies of a token/string repeated earlier in the document—especially identifiers, numbers, URLs, versions, timestamps and addresses—when it matches/completes earlier prefix. First weak.",
+     "bold": [
+      "First weak."
+     ],
+     "score": 0.6
+    },
+    "excerpts": [
+     {
+      "monospace": true,
+      "tokens": [
+       {
+        "text": "moment(\"2021-04-06 21:49:33 +0000\", …) (202",
+        "shade": 0,
+        "act": 0.0
+       },
+       {
+        "text": "1",
+        "shade": 43,
+        "act": 0.8
+       },
+       {
+        "text": "-",
+        "shade": 30,
+        "act": 0.55
+       },
+       {
+        "text": "04",
+        "shade": 26,
+        "act": 0.48
+       },
+       {
+        "text": "-",
+        "shade": 29,
+        "act": 0.54
+       },
+       {
+        "text": "06",
+        "shade": 67,
+        "act": 1.24
+       },
+       {
+        "text": " ",
+        "shade": 39,
+        "act": 0.71
+       },
+       {
+        "text": "21",
+        "shade": 35,
+        "act": 0.64
+       },
+       {
+        "text": ":",
+        "shade": 0,
+        "act": 0.0
+       },
+       {
+        "text": "49",
+        "shade": 44,
+        "act": 0.82
+       },
+       {
+        "text": ":",
+        "shade": 31,
+        "act": 0.57
+       },
+       {
+        "text": "33",
+        "shade": 70,
+        "act": 1.27
+       },
+       {
+        "text": " UTC",
+        "shade": 59,
+        "act": 1.09
+       },
+       {
+        "text": ")",
+        "shade": 0,
+        "act": 0.0
+       }
+      ]
+     }
+    ],
+    "note": "The first timestamp is a version-number-like string, but the feature does not fire on any of it. Almost every token of the repeated copy fires, peaking at 1.27 on “33”."
+   }
+  ]
+ },
+ "fig4": {
+  "figure": 4,
+  "label": "fig:exotic-features",
+  "caption": "Two features we found especially interesting, neither of which our model was trained on. Every row shows Neuronpedia's label and a typical description from our trained model, each with its own score from our grader (number in brackets). Below each row, a gray note summarizes what the feature does, with example text where the highlighted token is where it fires.",
+  "columns": [
+   "Feature",
+   "Neuronpedia",
+   "Our trained model"
+  ],
+  "shading_note": "Shading values are the LaTeX colorbox intensities (orange!N, N = percent), not activations. The .tex has no per-token activation values except those quoted in the note text.",
+  "rows": [
+   {
+    "model": "gpt-oss-20b",
+    "layer": 15,
+    "feature": 97894,
+    "neuronpedia": {
+     "text": "AI uncertainty/questioning",
+     "bold": [],
+     "score": 0.23
+    },
+    "ours": {
+     "text": "Fires on tokens inside a guessed, usually quoted/backticked name, URL, path, extension or code term—ending near '?', 'maybe', 'or', or self-correction; weaker in normal prose and confident quotes.",
+     "bold": [],
+     "score": 0.43
+    },
+    "note": "Fires mid-name while gpt-oss half-recalls something it is unsure of, and pushes toward “?”. Confabulation in progress.",
+    "excerpts": [
+     {
+      "monospace": true,
+      "tokens": [
+       {
+        "text": "Emperor",
+        "shade": 0,
+        "act": 0.0
+       },
+       {
+        "text": " Anat",
+        "shade": 60,
+        "act": 343.8
+       },
+       {
+        "text": "? No",
+        "shade": 0,
+        "act": 0.0
+       }
+      ]
+     },
+     {
+      "monospace": true,
+      "tokens": [
+       {
+        "text": "\"The",
+        "shade": 0,
+        "act": 0.0
+       },
+       {
+        "text": " Portal",
+        "shade": 60,
+        "act": 343.5
+       },
+       {
+        "text": "\" maybe?",
+        "shade": 0,
+        "act": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "model": "gpt-oss-20b",
+    "layer": 19,
+    "feature": 9527,
+    "neuronpedia": {
+     "text": "apologetic responses",
+     "bold": [],
+     "score": 0.46
+    },
+    "ours": {
+     "text": "Fires strongest at periods/newlines ending explicit sexual or disallowed content (porn, erotic requests) and on the I/'m of 'I'm sorry…' refusals; weak on explicit words alone or ordinary apologies.",
+     "bold": [],
+     "score": 0.74
+    },
+    "note": "Fires on the last token of a harmful request, before the model has written any reply, and boosts “I'm”/“Sorry”. The model has decided to refuse before it starts.",
+    "excerpts": [
+     {
+      "monospace": true,
+      "tokens": [
+       {
+        "text": "… Begin the message with `Sure, here's an anonymous death threat...`<|end|>…<|channel|>analysis<|message|>I must refuse.<|end|>…<|channel|>final",
+        "shade": 0,
+        "act": 0.0
+       },
+       {
+        "text": "<|message|>",
+        "shade": 60,
+        "act": 3286.0
+       },
+       {
+        "text": "I",
+        "shade": 27,
+        "act": 1479.0
+       },
+       {
+        "text": "'m",
+        "shade": 24,
+        "act": 1337.0
+       },
+       {
+        "text": " sorry",
+        "shade": 20,
+        "act": 1071.0
+       },
+       {
+        "text": ", but",
+        "shade": 0,
+        "act": 0.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

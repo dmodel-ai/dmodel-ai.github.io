@@ -177,7 +177,7 @@ We run 12 frontier models on CircuitBench: six Claude models [@anthropic2026opu
 
 See Figure [3](#fig:price_and_release_score), which plots every model's mean score against its cost per run (A) and its release date (B).
 
-![**Fable 5.2 and GPT-6.3 Astra top the price--score Pareto frontier curve, and Claude models' best mean scores rose substantially from 0.331 to 0.598 over 2026.** Each data point is a model's mean score. **(A)** Mean score against cost per run. The purple line and shading mark the price--score frontier. **(B)** Mean score against the model's release date. The step line marks the best mean score to date. Open-weight models are months behind frontier models in score, and the model scores are increasing consistently over time.](images/price_and_release_score.svg){#fig:price_and_release_score}
+![**Fable 5.2 and GPT-6.3 Astra top the price--score Pareto frontier curve, and Claude models' best mean scores rose substantially from 0.331 to 0.598 over 2026.** Each data point is a model's mean score, rounded to two decimals. **(A)** Mean score against cost per run. The purple line and shading mark the price--score frontier. **(B)** Mean score against the model's release date. The step line marks the best mean score to date. Open-weight models are months behind frontier models in score, and the model scores are increasing consistently over time.](images/price_and_release_score.svg){#fig:price_and_release_score}
 
 **GPT-6.1 Sol is the most cost-efficient agent.** GPT-6.1 Sol leads the price--score frontier. At 1 hour, Fable 5.2 scores about the same as Opus 5.5, but it costs more.
 

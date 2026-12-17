@@ -104,7 +104,7 @@ We evaluate the agents on problems from five circuit classes (domain, contrast, 
 
 ## LoopMask
 
-**The highest-scoring agents (Fable 5.2, GPT-6.3 Astra and Opus 5.5) converge on the same method, which we call LoopMask**. We release code for LoopMask at <https://github.com/dmodel-ai/loopmask_circuits>.
+**The highest-scoring agents (Fable 5.2, GPT-6.3 Astra and Opus 5.5) converge on the same method, which we generalize and call LoopMask**. We release code for LoopMask at <https://github.com/dmodel-ai/loopmask_circuits>.
 
 LoopMask runs in three steps (Algorithm [1](#alg:loopmask)): (1) a learned mask over the full model's nodes and edges, (2) a looped learned edge mask over the best circuit kept from (1), and (3) a final edge clean-up.
 
@@ -157,7 +157,7 @@ The agents try different types of gated masks. First, the agents attempt to appl
 
 ## Comparison with Other Methods {#sec:comparison}
 
-We compare our agent's circuits (Fable 5.2 at max effort, 1-hour time budget)[^astra] with those of two standard automated methods, EAP-IG and Edge Pruning, and with those of LoopMask.
+We compare the best agent's circuits (Fable 5.2 at max effort, 1-hour time budget)[^astra] with those of two standard automated methods, EAP-IG and Edge Pruning, and with those of LoopMask.
 
 **EAP-IG** (edge attribution patching with integrated gradients) [@hanna2024faith; @sundararajan2017axiomatic; @syed2024attribution] is a standard automated circuit-discovery method that prunes the edges of a model. Each edge has a sender and a receiver node. EAP-IG scores every edge at once by running the model on a clean input and a corrupted input, taking the gradient of a task metric (here, the log-probability of the correct output digits) with respect to the input of each edge's receiving node, and multiplying it by the difference between the sender node's clean and corrupted outputs to the residual stream. This measures how much the metric would change if that one edge were switched to its corrupted value, and the circuit consists of the top-*n* edges, with the smallest *n* that clears the floor on validation rows.
 

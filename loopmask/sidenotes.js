@@ -17,7 +17,7 @@
   let sidenoteElements = [];
   let figureElements = [];
   let footnoteRefs = [];
-  let sidenoteMaxWidth = "24em";
+  let sidenoteMaxWidth = "18em";
 
   // Main initialization
   function initSidenotes() {
@@ -98,7 +98,7 @@
     // We place the sidenote container at the right side of main.
     // You can tweak this offset.
     sidenoteContainer.style.left = (window.scrollX + mainRect.right - 26) + "px";   // 24px from the text (body padding: 50px)
-    sidenoteContainer.style.width = "min(" + sidenoteMaxWidth + ", calc(100vw - " + sidenoteContainer.style.left + "))";
+    sidenoteContainer.style.width = "min(" + sidenoteMaxWidth + ", calc(100vw - " + sidenoteContainer.style.left + " - 48px))";   // keep 48px clear of the window edge
 
     // For vertical offset, we top-align with the top of main content.
     // You can tweak this offset or fix it at 0.

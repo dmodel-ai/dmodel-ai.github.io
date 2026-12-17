@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.11" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="author" content="Shaurya Jain*, Adam Scherlis, Alexana Dubois * Core contributor ✉ Correspondence: info@dmodel.ai" />
+  <meta name="author" content="Shaurya Jain" />
   <title>Scaling RLVR for Automated Interpretability with Sparse Autoencoder Feature Descriptions</title>
   <style>
     /* Default styles provided by pandoc.
@@ -84,8 +84,7 @@
 <header id="title-block-header">
 <h1 class="title">Scaling RLVR for Automated Interpretability with
 Sparse Autoencoder Feature Descriptions</h1>
-<p class="author">Shaurya Jain<sup>*</sup>, Adam Scherlis, Alexana
-Dubois<br><span class="author-note">* Core contributor<br>✉
+<p class="author">Shaurya Jain<br><span class="author-note">✉
 Correspondence:
 <a href="mailto:info@dmodel.ai">info@dmodel.ai</a></span></p>
 </header>
@@ -177,10 +176,9 @@ href="#ref-fireworks2026trainingapi" role="doc-biblioref">Fireworks AI
 <div id="fig:sae-heldout-cost-score" class="sae-figure">
 <div class="saefig" data-fig="1"></div>
 <div class="figcaption">
-<p><strong>Our fine-tune beats every open-weight model we
-evaluated.</strong> Mean grade on the held-out sparse autoencoder
-feature-description problems (graded by GLM-5.3-Flash <span
-class="citation"
+<p><strong>Better, cheaper descriptions.</strong> Mean grade on the
+held-out sparse autoencoder feature-description problems (graded by
+GLM-5.3-Flash <span class="citation"
 data-cites="zai2026glm53flash glm5team2026glm5vibecodingagentic">(<a
 href="#ref-zai2026glm53flash" role="doc-biblioref">Z.ai 2026</a>; <a
 href="#ref-glm5team2026glm5vibecodingagentic"
@@ -227,20 +225,20 @@ non-firing.</p>
 <div id="fig:visit-contrasts" class="sae-figure">
 <div class="saefig" data-fig="2"></div>
 <div class="figcaption">
-<p><strong>Trained descriptions name what separates firing from
-look-alike tokens.</strong> How descriptions changed from the untrained
-to the trained model, for three training problems. In each problem, the
-trained description names the condition that separates firing from
-look-alike tokens (bold). The bracketed number in each description box
-is that single description’s score. The green numbers under each feature
-are the mean score over rollouts at each point in training. Below each
-row are seed excerpts the agent saw, with the peak token highlighted,
-plus near-miss controls from the grader panel. A near-miss is a
-look-alike excerpt that fits the untrained description but on which the
-feature does not fire at all (activation = 0.00). A good description
-should predict these as zero. Every number on the right of the seed
-excerpts is the raw SAE activation of the highlighted token, not a
-description score.</p>
+<p><strong>Trained descriptions separate firing tokens from
+near-misses.</strong> How descriptions changed from the untrained to the
+trained model, for three training problems. In each problem, the trained
+description names the condition that separates firing from look-alike
+tokens (bold). The bracketed number in each description box is that
+single description’s score. The green numbers under each feature are the
+mean score over rollouts at each point in training. Below each row are
+seed excerpts the agent saw, with the peak token highlighted, plus
+near-miss controls from the grader panel. A near-miss is a look-alike
+excerpt that fits the untrained description but on which the feature
+does not fire at all (activation = 0.00). A good description should
+predict these as zero. Every number on the right of the seed excerpts is
+the raw SAE activation of the highlighted token, not a description
+score.</p>
 </div>
 </div>
 <p>As an example, we also compare our model’s descriptions with those
@@ -268,12 +266,11 @@ earlier in the document”).</p>
 <div id="fig:neuronpedia-vs-ours" class="sae-figure">
 <div class="saefig" data-fig="3"></div>
 <div class="figcaption">
-<p><strong>Our model’s description identifies repetition as the trigger;
-Neuronpedia’s names only the kind of content.</strong> Neuronpedia’s
-description vs. our trained model’s description of the same feature,
-both scored by our grader (number in brackets). Below the descriptions,
-a seed excerpt with each token shaded by the feature’s raw SAE
-activation (darker is stronger; unshaded tokens are exactly 0).</p>
+<p><strong>Our model identifies repetition as the key trigger.</strong>
+Neuronpedia’s description vs. our trained model’s description of the
+same feature, both scored by our grader (number in brackets). Below the
+descriptions, a seed excerpt with each token shaded by the feature’s raw
+SAE activation (darker is stronger; unshaded tokens are exactly 0).</p>
 </div>
 </div>
 <p>Our model’s descriptions reveal interesting characteristics of
@@ -282,18 +279,18 @@ href="#fig:exotic-features">Figure 4</a>, we highlight two descriptions,
 labeled by Neuronpedia as “AI uncertainty/questioning” and “apologetic
 responses,” compared to our model’s. For “apologetic responses,” our
 description shows not only that the model is apologizing, but that it
-refuses to respond to a request containing explicit material, which it
-deems harmful.</p>
+refuses to respond to a request containing material which it deems
+harmful.</p>
 <div id="fig:exotic-features" class="sae-figure">
 <div class="saefig" data-fig="4"></div>
 <div class="figcaption">
-<p><strong>Our model’s descriptions capture what Neuronpedia’s labels
-miss.</strong> Two features we found especially interesting, neither of
-which our model was trained on. Every row shows Neuronpedia’s label and
-a typical description from our trained model, each with its own score
-from our grader (number in brackets). Below each row, a gray note
-summarizes what the feature does, with example text where the
-highlighted token is where it fires.</p>
+<p><strong>Deeper insight from longer descriptions.</strong> Two
+features we found especially interesting, neither of which our model was
+trained on. Every row shows Neuronpedia’s label and a typical
+description from our trained model, each with its own score from our
+grader (number in brackets). Below each row, a gray note summarizes what
+the feature does, with example text where the highlighted token is where
+it fires.</p>
 </div>
 </div>
 <p>In our setup, we do not allow agents to run the model they are

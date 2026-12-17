@@ -1,3 +1,4 @@
 /* The page's look is loopmask.css, an unmodified copy of the LoopMask post's stylesheet. Only this post's extras are here;
    the figures are in sae-figs.css. */
 .dmodel { color: var(--accent); }
+p.author::before { content: "Author"; }   /* one author */

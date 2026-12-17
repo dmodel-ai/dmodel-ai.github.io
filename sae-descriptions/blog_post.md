@@ -1,6 +1,7 @@
 ---
 title: 'Scaling RLVR for Automated Interpretability with Sparse Autoencoder Feature Descriptions'
-author: 'Shaurya Jain^\*^, Adam Scherlis, Alexana Dubois<br><span class="author-note">\* Core contributor<br>✉ Correspondence: <a href="mailto:info@dmodel.ai">info@dmodel.ai</a></span>'
+author: 'Shaurya Jain<br><span class="author-note">✉ Correspondence: <a href="mailto:info@dmodel.ai">info@dmodel.ai</a></span>'
+author-meta: 'Shaurya Jain'
 bibliography: references.bib
 link-citations: true
 ---
@@ -31,7 +32,7 @@ We fine-tuned DeepSeek V4.1 Flash 1017 with thousands of our environments to per
 ```
 
 ::: figcaption
-**Our fine-tune beats every open-weight model we evaluated.** Mean grade on the held-out sparse autoencoder feature-description problems (graded by GLM-5.3-Flash [@zai2026glm53flash; @glm5team2026glm5vibecodingagentic]) against cost per description (log scale). All models run at maximum reasoning effort. Fine-tune is the base DeepSeek V4.1 Flash 1017 [@deepseekai2026deepseekv41flash; @deepseekai2026v41flash1017] after our training. Models: Claude Opus 5.5 [@anthropic2026opus55], Claude Sonnet 5.5 [@anthropic2026sonnet55], Claude Haiku 5.5 [@anthropic2026haiku55], Claude Fable 5.2 [@anthropic2026fable52], GPT-6.2 Sol and Astra [@openai2026gpt62], Gemini 4 Carbon [@gdm2026gemini4carbon] and Neon [@gdm2026gemini4neon], Kimi K3.1 Pro [@moonshot2026kimik31pro], Grok 4.7 [@xai2026grok47], and StepFun Step 5 [@stepfun2026step5]. The lines show the best score available at or below each price, with and without our model.
+**Better, cheaper descriptions.** Mean grade on the held-out sparse autoencoder feature-description problems (graded by GLM-5.3-Flash [@zai2026glm53flash; @glm5team2026glm5vibecodingagentic]) against cost per description (log scale). All models run at maximum reasoning effort. Fine-tune is the base DeepSeek V4.1 Flash 1017 [@deepseekai2026deepseekv41flash; @deepseekai2026v41flash1017] after our training. Models: Claude Opus 5.5 [@anthropic2026opus55], Claude Sonnet 5.5 [@anthropic2026sonnet55], Claude Haiku 5.5 [@anthropic2026haiku55], Claude Fable 5.2 [@anthropic2026fable52], GPT-6.2 Sol and Astra [@openai2026gpt62], Gemini 4 Carbon [@gdm2026gemini4carbon] and Neon [@gdm2026gemini4neon], Kimi K3.1 Pro [@moonshot2026kimik31pro], Grok 4.7 [@xai2026grok47], and StepFun Step 5 [@stepfun2026step5]. The lines show the best score available at or below each price, with and without our model.
 :::
 :::
 
@@ -43,7 +44,7 @@ After training the model, SAE descriptions capture not just which tokens activat
 ```
 
 ::: figcaption
-**Trained descriptions name what separates firing from look-alike tokens.** How descriptions changed from the untrained to the trained model, for three training problems. In each problem, the trained description names the condition that separates firing from look-alike tokens (bold). The bracketed number in each description box is that single description's score. The green numbers under each feature are the mean score over rollouts at each point in training. Below each row are seed excerpts the agent saw, with the peak token highlighted, plus near-miss controls from the grader panel. A near-miss is a look-alike excerpt that fits the untrained description but on which the feature does not fire at all (activation = 0.00). A good description should predict these as zero. Every number on the right of the seed excerpts is the raw SAE activation of the highlighted token, not a description score.
+**Trained descriptions separate firing tokens from near-misses.** How descriptions changed from the untrained to the trained model, for three training problems. In each problem, the trained description names the condition that separates firing from look-alike tokens (bold). The bracketed number in each description box is that single description's score. The green numbers under each feature are the mean score over rollouts at each point in training. Below each row are seed excerpts the agent saw, with the peak token highlighted, plus near-miss controls from the grader panel. A near-miss is a look-alike excerpt that fits the untrained description but on which the feature does not fire at all (activation = 0.00). A good description should predict these as zero. Every number on the right of the seed excerpts is the raw SAE activation of the highlighted token, not a description score.
 :::
 :::
 
@@ -57,11 +58,11 @@ Our model's longer, more specific descriptions transform our understanding of it
 ```
 
 ::: figcaption
-**Our model's description identifies repetition as the trigger; Neuronpedia's names only the kind of content.** Neuronpedia's description vs. our trained model's description of the same feature, both scored by our grader (number in brackets). Below the descriptions, a seed excerpt with each token shaded by the feature's raw SAE activation (darker is stronger; unshaded tokens are exactly 0).
+**Our model identifies repetition as the key trigger.** Neuronpedia's description vs. our trained model's description of the same feature, both scored by our grader (number in brackets). Below the descriptions, a seed excerpt with each token shaded by the feature's raw SAE activation (darker is stronger; unshaded tokens are exactly 0).
 :::
 :::
 
-Our model's descriptions reveal interesting characteristics of features that Neuronpedia's descriptions do not capture. In [Figure 4](#fig:exotic-features), we highlight two descriptions, labeled by Neuronpedia as "AI uncertainty/questioning" and "apologetic responses," compared to our model's. For "apologetic responses," our description shows not only that the model is apologizing, but that it refuses to respond to a request containing explicit material, which it deems harmful.
+Our model's descriptions reveal interesting characteristics of features that Neuronpedia's descriptions do not capture. In [Figure 4](#fig:exotic-features), we highlight two descriptions, labeled by Neuronpedia as "AI uncertainty/questioning" and "apologetic responses," compared to our model's. For "apologetic responses," our description shows not only that the model is apologizing, but that it refuses to respond to a request containing material which it deems harmful.
 
 ::: {#fig:exotic-features .sae-figure}
 ```{=html}
@@ -69,7 +70,7 @@ Our model's descriptions reveal interesting characteristics of features that Neu
 ```
 
 ::: figcaption
-**Our model's descriptions capture what Neuronpedia's labels miss.** Two features we found especially interesting, neither of which our model was trained on. Every row shows Neuronpedia's label and a typical description from our trained model, each with its own score from our grader (number in brackets). Below each row, a gray note summarizes what the feature does, with example text where the highlighted token is where it fires.
+**Deeper insight from longer descriptions.** Two features we found especially interesting, neither of which our model was trained on. Every row shows Neuronpedia's label and a typical description from our trained model, each with its own score from our grader (number in brackets). Below each row, a gray note summarizes what the feature does, with example text where the highlighted token is where it fires.
 :::
 :::
 

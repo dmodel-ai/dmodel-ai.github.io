@@ -350,7 +350,9 @@
     },
     "trained": {
      "text": "Fires just after a concrete example in a ‘for example/instance’ clause, as the prose resumes to explain, generalize or qualify it; often an aux verb (will/can/would/has) or closing $/$$/./code fence.",
-     "bold": [],
+     "bold": [
+      "in a ‘for example/instance’ clause"
+     ],
      "score": 0.49
     },
     "excerpts": [

@@ -102,7 +102,7 @@ We think that different types of feature-level and model-component descriptions 
 
 We plan to continue training and adjust our data and infrastructure before scaling further. We are looking forward to releasing more results using our more ambitious interpretability and alignment environments!
 
-We are also considering releasing some ways to access our model for descriptions. If you are as excited by these early results as we are, or have use cases for our model, reach out to <info@dmodel.ai>
+We are also considering releasing some ways to access our model for descriptions. If you are as excited by these early results as we are, or have use cases for our model, reach out to <shaurya@dmodel.ai>
 
 # References
 

@@ -1,0 +1,329 @@
+% references.bib -- bibliography for "CircuitAgent: Autonomous Circuit Discovery in LLMs"
+% Every entry was checked against the page at its url (title, authors, venue, year) on 2026-12-04.
+% Titles are double-braced so plainnat keeps their published capitalisation.
+
+% ---------- Circuits, features, and the transformer-circuits framework ----------
+
+@article{olah2020zoom,
+  author  = {Olah, Chris and Cammarata, Nick and Schubert, Ludwig and Goh, Gabriel and Petrov, Michael and Carter, Shan},
+  title   = {{Zoom In: An Introduction to Circuits}},
+  journal = {Distill},
+  year    = {2020},
+  url     = {https://doi.org/10.23915/distill.00024.001}
+}
+
+@misc{elhage2021mathematical,
+  author       = {Elhage, Nelson and Nanda, Neel and Olsson, Catherine and Henighan, Tom and Joseph, Nicholas and Mann, Ben and Askell, Amanda and Bai, Yuntao and Chen, Anna and Conerly, Tom and DasSarma, Nova and Drain, Dawn and Ganguli, Deep and Hatfield-Dodds, Zac and Hernandez, Danny and Jones, Andy and Kernion, Jackson and Lovitt, Liane and Ndousse, Kamal and Amodei, Dario and Brown, Tom and Clark, Jack and Kaplan, Jared and McCandlish, Sam and Olah, Chris},
+  title        = {{A Mathematical Framework for Transformer Circuits}},
+  howpublished = {Transformer Circuits Thread},
+  year         = {2021},
+  url          = {https://transformer-circuits.pub/2021/framework/index.html}
+}
+
+@misc{bricken2023monosemanticity,
+  author       = {Bricken, Trenton and Templeton, Adly and Batson, Joshua and Chen, Brian and Jermyn, Adam and Conerly, Tom and Turner, Nicholas L. and Anil, Cem and Denison, Carson and Askell, Amanda and Lasenby, Robert and Wu, Yifan and Kravec, Shauna and Schiefer, Nicholas and Maxwell, Tim and Joseph, Nicholas and Tamkin, Alex and Nguyen, Karina and McLean, Brayden and Burke, Josiah E. and Hume, Tristan and Carter, Shan and Henighan, Tom and Olah, Chris},
+  title        = {{Towards Monosemanticity: Decomposing Language Models With Dictionary Learning}},
+  howpublished = {Transformer Circuits Thread},
+  year         = {2023},
+  url          = {https://transformer-circuits.pub/2023/monosemantic-features/index.html}
+}
+
+@inproceedings{cunningham2024sparse,
+  author    = {Cunningham, Hoagy and Ewart, Aidan and Riggs, Logan and Huben, Robert and Sharkey, Lee},
+  title     = {{Sparse Autoencoders Find Highly Interpretable Features in Language Models}},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2309.08600}
+}
+
+@inproceedings{dunefsky2024transcoders,
+  author    = {Dunefsky, Jacob and Chlenski, Philippe and Nanda, Neel},
+  title     = {{Transcoders Find Interpretable LLM Feature Circuits}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2406.11944}
+}
+
+% ---------- Circuits found in prior work ----------
+
+@inproceedings{wang2023interpretability,
+  author    = {Wang, Kevin and Variengien, Alexandre and Conmy, Arthur and Shlegeris, Buck and Steinhardt, Jacob},
+  title     = {{Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small}},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  url       = {https://arxiv.org/abs/2211.00593}
+}
+
+@inproceedings{chintam2023identifying,
+  author    = {Chintam, Abhijith and Beloch, Rahel and Zuidema, Willem and Hanna, Michael and van der Wal, Oskar},
+  title     = {{Identifying and Adapting Transformer-Components Responsible for Gender Bias in an English Language Model}},
+  booktitle = {Proceedings of the 6th BlackboxNLP Workshop: Analyzing and Interpreting Neural Networks for NLP},
+  pages     = {379--394},
+  publisher = {Association for Computational Linguistics},
+  year      = {2023},
+  url       = {https://doi.org/10.18653/v1/2023.blackboxnlp-1.29}
+}
+
+@inproceedings{mondorf2025circuit,
+  author    = {Mondorf, Philipp and Wold, Sondre and Plank, Barbara},
+  title     = {{Circuit Compositions: Exploring Modular Structures in Transformer-Based Language Models}},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {14934--14955},
+  publisher = {Association for Computational Linguistics},
+  year      = {2025},
+  url       = {https://doi.org/10.18653/v1/2025.acl-long.727}
+}
+
+% ---------- Manual analysis tools ----------
+
+@inproceedings{vig2020investigating,
+  author    = {Vig, Jesse and Gehrmann, Sebastian and Belinkov, Yonatan and Qian, Sharon and Nevo, Daniel and Singer, Yaron and Shieber, Stuart},
+  title     = {{Investigating Gender Bias in Language Models Using Causal Mediation Analysis}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2020},
+  url       = {https://proceedings.neurips.cc/paper/2020/hash/92650b2e92217715fe312e6fa7b90d82-Abstract.html}
+}
+
+@inproceedings{meng2022locating,
+  author    = {Meng, Kevin and Bau, David and Andonian, Alex and Belinkov, Yonatan},
+  title     = {{Locating and Editing Factual Associations in GPT}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2202.05262}
+}
+
+@misc{nanda2023attribution,
+  author       = {Nanda, Neel},
+  title        = {{Attribution Patching: Activation Patching At Industrial Scale}},
+  howpublished = {Blog post},
+  year         = {2023},
+  url          = {https://www.neelnanda.io/mechanistic-interpretability/attribution-patching}
+}
+
+@misc{goldowskydill2023localizing,
+  author       = {Goldowsky-Dill, Nicholas and MacLeod, Chris and Sato, Lucas and Arora, Aryaman},
+  title        = {{Localizing Model Behavior with Path Patching}},
+  howpublished = {arXiv preprint arXiv:2304.05969},
+  year         = {2023},
+  url          = {https://arxiv.org/abs/2304.05969}
+}
+
+@misc{nostalgebraist2020logitlens,
+  author       = {{nostalgebraist}},
+  title        = {{interpreting GPT: the logit lens}},
+  howpublished = {LessWrong},
+  year         = {2020},
+  url          = {https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens}
+}
+
+% ---------- Automated circuit discovery ----------
+
+@inproceedings{conmy2023towards,
+  author    = {Conmy, Arthur and Mavor-Parker, Augustine N. and Lynch, Aengus and Heimersheim, Stefan and Garriga-Alonso, Adri{\`a}},
+  title     = {{Towards Automated Circuit Discovery for Mechanistic Interpretability}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023},
+  url       = {https://arxiv.org/abs/2304.14997}
+}
+
+@inproceedings{syed2024attribution,
+  author    = {Syed, Aaquib and Rager, Can and Conmy, Arthur},
+  title     = {{Attribution Patching Outperforms Automated Circuit Discovery}},
+  booktitle = {Proceedings of the 7th BlackboxNLP Workshop: Analyzing and Interpreting Neural Networks for NLP},
+  pages     = {407--416},
+  publisher = {Association for Computational Linguistics},
+  year      = {2024},
+  url       = {https://doi.org/10.18653/v1/2024.blackboxnlp-1.25}
+}
+
+@inproceedings{hanna2024faith,
+  author    = {Hanna, Michael and Pezzelle, Sandro and Belinkov, Yonatan},
+  title     = {{Have Faith in Faithfulness: Going Beyond Circuit Overlap When Finding Model Mechanisms}},
+  booktitle = {Conference on Language Modeling (COLM)},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2403.17806}
+}
+
+@inproceedings{sundararajan2017axiomatic,
+  author    = {Sundararajan, Mukund and Taly, Ankur and Yan, Qiqi},
+  title     = {{Axiomatic Attribution for Deep Networks}},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  pages     = {3319--3328},
+  year      = {2017},
+  url       = {https://proceedings.mlr.press/v70/sundararajan17a.html}
+}
+
+% ---------- Learned masks and gates ----------
+
+@inproceedings{maddison2017concrete,
+  author    = {Maddison, Chris J. and Mnih, Andriy and Teh, Yee Whye},
+  title     = {{The Concrete Distribution: A Continuous Relaxation of Discrete Random Variables}},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2017},
+  url       = {https://openreview.net/forum?id=S1jE5L5gl}
+}
+
+@inproceedings{louizos2018learning,
+  author    = {Louizos, Christos and Welling, Max and Kingma, Diederik P.},
+  title     = {{Learning Sparse Neural Networks through $L_0$ Regularization}},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2018},
+  url       = {https://arxiv.org/abs/1712.01312}
+}
+
+% Not yet cited in main.tex: the closest prior work on learned-mask circuit discovery.
+@inproceedings{bhaskar2024finding,
+  author    = {Bhaskar, Adithya and Wettig, Alexander and Friedman, Dan and Chen, Danqi},
+  title     = {{Finding Transformer Circuits with Edge Pruning}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2406.16778}
+}
+
+% ---------- Architectures and pretrained models named in the text ----------
+
+@inproceedings{sutskever2014sequence,
+  author    = {Sutskever, Ilya and Vinyals, Oriol and Le, Quoc V.},
+  title     = {{Sequence to Sequence Learning with Neural Networks}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2014},
+  url       = {https://arxiv.org/abs/1409.3215}
+}
+
+@inproceedings{vaswani2017attention,
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title     = {{Attention Is All You Need}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017},
+  url       = {https://arxiv.org/abs/1706.03762}
+}
+
+@techreport{radford2019language,
+  author      = {Radford, Alec and Wu, Jeffrey and Child, Rewon and Luan, David and Amodei, Dario and Sutskever, Ilya},
+  title       = {{Language Models are Unsupervised Multitask Learners}},
+  institution = {OpenAI},
+  year        = {2019},
+  url         = {https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf}
+}
+
+@inproceedings{shazeer2017outrageously,
+  author    = {Shazeer, Noam and Mirhoseini, Azalia and Maziarz, Krzysztof and Davis, Andy and Le, Quoc and Hinton, Geoffrey and Dean, Jeff},
+  title     = {{Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer}},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2017},
+  url       = {https://arxiv.org/abs/1701.06538}
+}
+
+@misc{allenzhu2023physics,
+  author       = {Allen-Zhu, Zeyuan and Li, Yuanzhi},
+  title        = {{Physics of Language Models: Part 1, Learning Hierarchical Language Structures}},
+  howpublished = {arXiv preprint arXiv:2305.13673},
+  year         = {2023},
+  url          = {https://arxiv.org/abs/2305.13673}
+}
+
+@inproceedings{khan2026language,
+  author    = {Khan, Ayan Antik and Kohli, Harsh and Yao, Yuekun and Sun, Huan and Yao, Ziyu},
+  title     = {{Can Language Model Agents be Helpful Circuit Explainers in Mechanistic Interpretability?}},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.findings-emnlp.725/}
+}
+
+% ---------- Evaluated models (official announcements and model cards) ----------
+
+@misc{anthropic2026opus47,
+  author       = {{Anthropic}},
+  title        = {{Introducing Claude Opus 4.7}},
+  howpublished = {Model announcement},
+  year         = {2026},
+  url          = {https://www.anthropic.com/news/claude-opus-4-7}
+}
+
+@misc{anthropic2026fable5,
+  author       = {{Anthropic}},
+  title        = {{Claude Fable 5 and Claude Mythos 5}},
+  howpublished = {Model announcement},
+  year         = {2026},
+  url          = {https://www.anthropic.com/news/claude-fable-5-mythos-5}
+}
+
+@misc{anthropic2026opus5,
+  author       = {{Anthropic}},
+  title        = {{Introducing Claude Opus 5}},
+  howpublished = {Model announcement},
+  year         = {2026},
+  url          = {https://www.anthropic.com/news/claude-opus-5}
+}
+
+@misc{anthropic2026fable51,
+  author       = {{Anthropic}},
+  title        = {{Introducing Claude Fable 5.1 and Claude Mythos 5.1}},
+  howpublished = {Model announcement},
+  year         = {2026},
+  url          = {https://www.anthropic.com/claude-fable-and-mythos-5-1}
+}
+
+@misc{anthropic2026opus55,
+  author       = {{Anthropic}},
+  title        = {{Introducing Claude Opus 5.5}},
+  howpublished = {Model announcement},
+  year         = {2026},
+  url          = {https://www.anthropic.com/claude-opus-5-5}
+}
+
+@misc{anthropic2026fable52,
+  author       = {{Anthropic}},
+  title        = {{Introducing Claude Fable 5.2 and Claude Mythos 5.2}},
+  howpublished = {Model announcement},
+  year         = {2026},
+  url          = {https://www.anthropic.com/claude-fable-and-mythos-5-2}
+}
+
+@misc{openai2026gpt61sol,
+  author       = {{OpenAI}},
+  title        = {{Introducing GPT-6.1 Sol}},
+  howpublished = {Model announcement},
+  year         = {2026},
+  url          = {https://openai.com/index/introducing-gpt-6-1-sol/}
+}
+
+@misc{google2026gemini4carbon,
+  author       = {{Google}},
+  title        = {{Gemini 4 Carbon: our next frontier model}},
+  howpublished = {Model announcement},
+  year         = {2026},
+  url          = {https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/}
+}
+
+@misc{google2026gemini4neon,
+  author       = {{Google}},
+  title        = {{Introducing Gemini 4 Neon}},
+  howpublished = {Model announcement},
+  year         = {2026},
+  url          = {https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/}
+}
+
+@misc{moonshot2026kimik31pro,
+  author       = {{Moonshot AI}},
+  title        = {{Kimi K3.1 Pro}},
+  howpublished = {Hugging Face model card},
+  year         = {2026},
+  url          = {https://huggingface.co/moonshotai/Kimi-K3.1-Pro}
+}
+
+@misc{zai2026glm53,
+  author       = {{Z.ai}},
+  title        = {{GLM-5.3: Frontier Coding with Emergent Cyber Capabilities}},
+  howpublished = {Model announcement},
+  year         = {2026},
+  url          = {https://z.ai/blog/glm-5.3}
+}
+
+@misc{openai2026gpt63astra,
+  author       = {{OpenAI}},
+  title        = {{Introducing GPT-6.3 Astra}},
+  howpublished = {Model announcement},
+  year         = {2026},
+  url          = {https://openai.com/index/introducing-gpt-6-3-astra/}
+}

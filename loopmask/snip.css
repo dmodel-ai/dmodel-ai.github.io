@@ -1,0 +1,99 @@
+/* The circuit-snipping game, generated from its page's styles: scoped to .snip, without the page's waves. */
+.snip{
+  --bg:#f9f8f4;--ink:#000000;--soft:#555555;
+  --panel:#fdfcf9;--line:#d8d8d8;--rule:#333333;
+  --green:hsl(120,44%,30%);--greenbg:hsl(120,44%,86%);
+  --wire:var(--green);--offw:#d8d8d8;--offn:#b0b0b0;
+  --bad:#c24a00;--badbg:#fbe9df;--good:var(--green);--goodbg:var(--greenbg)}
+/* dark, from the game page's own dark values */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .snip{--bg:#0b0f0c;--ink:#e8e8e8;--soft:#9a9a9a;--panel:#181c19;--line:#2a2f2b;--rule:#b0b0b0;--green:hsl(120,44%,72%);--greenbg:hsl(120,30%,16%);--offw:#2a2f2b;--offn:#5a605b;--bad:#ff8a4c;--badbg:#3a2417}}
+:root[data-theme="dark"] .snip{--bg:#0b0f0c;--ink:#e8e8e8;--soft:#9a9a9a;--panel:#181c19;--line:#2a2f2b;--rule:#b0b0b0;--green:hsl(120,44%,72%);--greenbg:hsl(120,30%,16%);--offw:#2a2f2b;--offn:#5a605b;--bad:#ff8a4c;--badbg:#3a2417}
+.snip *{box-sizing:border-box;min-width:0}
+.snip{position:relative;width:100%;margin:0;color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;hyphens:manual;text-align:left}
+.interactive h1{font-size:clamp(30px,5vw,38px);font-weight:700;line-height:1.15;margin:0 0 18px}
+.snip h2{font-size:14px;font-weight:700;text-transform:uppercase;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.snip p{margin:0 0 16px;max-width:68ch}
+.snip b{font-weight:600}
+.snip button{font:inherit;font-size:15px;font-weight:500;line-height:1.1;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:2px;min-height:44px;padding:0 16px;cursor:pointer}
+.snip button:hover:not(:disabled){border-color:var(--rule)}
+.snip button:disabled{opacity:.4;cursor:default}
+.snip button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.snip :focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.snip .tabs,.snip .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.snip .tabs{margin:24px 0 20px}
+.snip .tabs button[aria-selected=true]{background:var(--greenbg);border-color:var(--rule)}
+.snip #board{background:var(--panel);border:1px solid var(--line);border-radius:2px;position:relative;overflow:hidden;margin:18px 0 0}
+.snip #board svg{display:block;width:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.snip #tip{position:absolute;left:14px;right:14px;bottom:8px;font-size:13px;color:var(--soft);pointer-events:none;text-align:center;min-height:1.5em}
+.snip svg text{font-family:inherit;fill:var(--soft);font-size:12px}
+.snip .w{fill:none;stroke:var(--wire);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.snip .w.off{stroke:var(--offw);stroke-width:1}
+.snip .hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer;pointer-events:stroke}
+.snip .hit:focus{outline:none}
+.snip .hit:hover+.w,.snip .hit:focus-visible+.w{stroke:var(--bad);stroke-width:3}
+.snip .cut{fill:none;stroke:var(--bad);stroke-width:3;stroke-linecap:round;pointer-events:none;animation:snip-cut .45s ease-in forwards}
+@keyframes snip-cut{to{stroke-dashoffset:-50;opacity:0;stroke-width:1}}
+.snip .n{cursor:pointer}
+.snip .n:focus{outline:none}
+.snip .n .body{fill:var(--ink);stroke:var(--ink);stroke-width:1.5}
+.snip .n.off .body{fill:var(--bg);stroke:var(--offn);stroke-width:1.2}
+.snip .n:hover .body,.snip .n:focus-visible .body{stroke:var(--bad);stroke-width:3}
+.snip .n .lab{fill:var(--bg);font-size:11px;font-weight:600;text-anchor:middle}
+.snip .n.off .lab{fill:var(--soft)}
+.snip .still .n,.snip .still .hit{cursor:default;pointer-events:none}
+.snip .face{transition:transform .25s}
+.snip .n.pop .face{animation:snip-pop .4s}
+@keyframes snip-pop{40%{transform:scale(1.15)}}
+.snip .io rect{fill:var(--ink)}
+.snip .io text{fill:var(--bg);font-weight:500;text-anchor:middle}
+.snip .badge rect{fill:var(--goodbg)}
+.snip .badge text{fill:var(--good);font-weight:600;text-anchor:middle;font-size:11px}
+.snip .badge.no rect{fill:var(--badbg)}
+.snip .badge.no text{fill:var(--bad)}
+.snip .ring{fill:none;stroke:var(--bad);stroke-width:2}
+.snip .bulk{fill:none;stroke:var(--wire);pointer-events:none}
+.snip .gone{fill:none;stroke:var(--bad);pointer-events:none;stroke-width:1.6;animation:snip-fade 1.1s forwards}
+.snip .back{stroke:var(--good)}
+@keyframes snip-fade{30%{opacity:1}to{opacity:0}}
+.snip #big{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;padding:0;border:0;border-radius:50%;background:var(--ink);transition:transform .15s}
+.snip #big:hover{transform:scale(1.06)}
+.snip #board #big svg{width:100%}
+.snip #big path{fill:var(--bg)}
+.snip .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin:28px 0;padding-top:18px;border-top:1px solid var(--rule)}
+.snip .stats b{display:block;font-size:clamp(26px,5vw,36px);font-weight:700;line-height:1.2;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.snip .stats small{display:block;font-size:13px;line-height:1.5;color:var(--soft)}
+.snip .stats .fail b{color:var(--bad)}
+.snip .bar{position:relative;height:4px;border-radius:2px;background:var(--line);margin:10px 0 8px}
+.snip .bar i{position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--green);transition:width .9s ease}
+.snip .fail .bar i{background:var(--bad)}
+.snip .bar u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.snip #say{font-size:16px;font-weight:500;margin:20px 0 0;min-height:1.5em}
+.snip #say.win{color:var(--good)}
+.snip #say.lose{color:var(--bad)}
+.snip #nudge{margin:12px 0 0;max-width:none}
+.snip #nudge button{margin:6px 0 0 4px;min-height:36px;padding:0 14px}
+.snip .miss{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px 32px;margin-top:12px}
+.snip .miss dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.snip .miss dt{color:var(--soft)}
+.snip .miss dd{margin:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;font-variant-numeric:tabular-nums}
+.snip .miss span{text-align:center;font-size:15px;font-weight:500;background:var(--bg);border:1px solid var(--line);border-radius:2px;line-height:26px}
+.snip .miss .x{background:var(--badbg);border-color:var(--badbg);color:var(--bad)}
+.snip .miss .v{background:var(--goodbg);border-color:var(--goodbg);color:var(--good)}
+.snip #replay{margin:18px 0 0}
+.snip #replay input{width:100%;height:32px;accent-color:var(--green);margin:0}
+.snip #trace{display:block;width:100%;height:84px;margin:12px 0 4px}
+.snip #trace path{fill:none;stroke:var(--green);stroke-width:2;stroke-linejoin:round}
+.snip #trace .up{stroke:var(--bad);stroke-width:3}
+.snip #trace circle{fill:var(--ink)}
+.snip #cap{font-size:17px;font-weight:600;margin:14px 0 6px}
+.snip #note{color:var(--soft);min-height:3em;margin:0 0 12px}
+.snip details{margin-top:40px;border-top:1px solid var(--rule);padding-top:16px}
+.snip summary{cursor:pointer;font-weight:600;min-height:32px}
+.snip details p{margin-top:12px}
+.snip [hidden]{display:none!important}
+@keyframes snip-drift{to{transform:translateX(-50%)}}
+@media(max-width:560px){.snip .stats{gap:10px 14px}.snip .stats small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.snip *{animation-duration:.01ms!important;transition:none!important}}
+/* replay: the previous step fades out over the new one */
+.snip .xfade{animation:snip-xfade 1.05s ease-out forwards;pointer-events:none}
+@keyframes snip-xfade{to{opacity:0}}

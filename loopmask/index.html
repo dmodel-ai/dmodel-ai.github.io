@@ -130,7 +130,7 @@ class="toc-section-number">8</span> References</a></li>
 <p>The best frontier coding agents converge on a new circuit-discovery
 algorithm, <strong>LoopMask</strong>, which finds <a
 href="#agentic-circuit-discovery"><strong><span class="accent">38%
-sparser</span></strong></a> circuits than the best prior automated
+smaller</span></strong></a> circuits than the best prior automated
 methods. We release LoopMask and introduce
 <strong>CircuitBench</strong>, a benchmark for how well agents discover
 and improve on circuit-discovery algorithms.</p>
@@ -261,10 +261,11 @@ data-cites="bhaskar2024finding">(<a href="#ref-bhaskar2024finding"
 role="doc-biblioref">Bhaskar et al. 2024</a>)</span>, two standard
 automated methods. The agents’ extra steps on top of it find sparser
 circuits, but because we only consider circuits that pass the accuracy
-floor, and LoopMask fails the floor more often than the agents, LoopMask
-achieves a higher sparsity score. We further build a benchmark of such
-problems and find that scores rose quickly across 2026 model releases,
-while open-weight models trail frontier models by several months.</p>
+floor when comparing circuit sizes, and LoopMask fails the floor more
+often than the agents, LoopMask achieves a higher sparsity score. We
+further build a benchmark of such problems and find that scores rose
+quickly across 2026 model releases, while open-weight models trail
+frontier models by several months.</p>
 <div class="namebox">
 <p>We call the agents’ algorithm <strong><span
 class="accent">LoopMask</span></strong>, and introduce our benchmark
@@ -534,12 +535,13 @@ have a score of 0.607 on average, far higher than those of Edge Pruning
 model’s edges and 34.8% of its nodes at the median, against 7.7% and
 63.4% for Edge Pruning and 7.1% and 75.7% for EAP-IG; Figure <a
 href="#fig:size_vs_accuracy">2</a>). However, the agent does not do
-better than the LoopMask script, whose circuits are 3% sparser: LoopMask
-has a score of 0.628 and keeps 4.8% of the edges and 34.4% of the nodes.
-Note that the agent’s extra steps find sparser circuits, but because we
-only consider circuits that pass the accuracy floor, and LoopMask fails
-the floor more often than the agent (15.8% of runs against 1.7%),
-LoopMask achieves a higher sparsity score.</p>
+better than the LoopMask script, whose circuits are 3% smaller among
+those that pass the accuracy floor: LoopMask has a score of 0.628 and
+keeps 4.8% of the edges and 34.4% of the nodes. Note that we only
+consider circuits that pass the accuracy floor when comparing circuit
+sizes, and LoopMask fails the floor more often than the agent (15.8% of
+runs against 1.7%), but LoopMask’s passing circuits achieve a higher
+sparsity score.</p>
 <div class="claimbox">
 <p>Among circuits that pass the accuracy floor, agents and LoopMask find
 circuits that are 36% and 38% sparser, respectively, than those of Edge
@@ -639,12 +641,12 @@ repeatedly trains learned masks on nodes and edges of the model and
 repeatedly removes nodes and edges. We find that the best agents
 outperform EAP-IG and Edge Pruning, and their extra steps on top of
 LoopMask find sparser circuits, but because we only consider circuits
-that pass the accuracy floor, and LoopMask fails the floor more often
-than the agents, LoopMask achieves a higher sparsity score.
-Additionally, we introduce CircuitBench; from this, we find that agents’
-scores rose quickly across 2026 model releases, and the open-weight
-models we tested trail the frontier models by four to four and a half
-months.</p>
+that pass the accuracy floor when comparing circuit sizes, and LoopMask
+fails the floor more often than the agents, LoopMask achieves a higher
+sparsity score. Additionally, we introduce CircuitBench; from this, we
+find that agents’ scores rose quickly across 2026 model releases, and
+the open-weight models we tested trail the frontier models by four to
+four and a half months.</p>
 <p>As agent evals and post-training become more and more central to
 improving the performance of frontier models, we can anticipate more and
 more ambitious circuit-related problems being solvable with agents, and
@@ -653,6 +655,7 @@ plan to scale up CircuitBench with more problems from the other circuit
 classes, run LoopMask on larger models and on finer nodes such as SAE
 features, and test whether agents can also describe what each node of a
 circuit does.</p>
+<div class="correction">
 <p><strong>Correction (December 17, 2026):</strong> We revised the
 numbers in this post in two ways. (a) When we say that method A’s
 circuits are X% sparser than method B’s, X is now <span
@@ -660,6 +663,7 @@ class="math inline">1 - S_B / S_A</span>, where <span
 class="math inline">S_A</span> and <span class="math inline">S_B</span>
 are the two methods’ sparsity scores. (b) When we compare methods, we
 only consider circuits that pass the accuracy floor.</p>
+</div>
 <h1 data-number="8" id="references"><span
 class="header-section-number">8</span> References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent"

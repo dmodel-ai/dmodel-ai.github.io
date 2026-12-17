@@ -1,6 +1,6 @@
 input-file:
   - blog_post.md
-number-sections: true
+number-sections: false
 toc: true
 standalone: true
 include-before-body:

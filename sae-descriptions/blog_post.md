@@ -7,8 +7,6 @@ link-citations: true
 
 [$d_{\text{model}}$]{.dmodel} *creates reinforcement learning (RL) environments that improve AI agents' ability to work on the most challenging, meaningful problems in interpretability and alignment. Here, we show how one of our simplest environments improves a model's performance at a core interpretability task: describing sparse autoencoder features.*
 
-# Introduction
-
 To prevent models from causing harm, we need to understand what drives their behavior. When researchers at OpenAI fine-tuned GPT-4o on insecure code, they found that the model produced malicious answers to questions unrelated to coding [@betley2025emergent]. They were able to trace the cause of this behavior to a "toxic persona" feature [@wang2025persona] using a sparse autoencoder (SAE) and automated interpretability.
 
 SAEs separate model activations into features [@bricken2023monosemanticity; @cunningham2023sae], but they alone cannot label features. Without the ability to label features, we cannot diagnose which ones are causing harmful model behavior. Automated interpretability, however, allows for labeling the huge number of features SAEs can have without any human intervention! [@bills2023language]
@@ -77,7 +75,7 @@ We also note that training a model with hundreds of environments does not substa
 
 To verify that the improvements were not specific to our judge model (GLM-5.3-flash), we regraded descriptions under different judge models; the relative rankings stayed essentially the same. More intelligent models generally make stronger simulations, even from weaker descriptions. However, in practice, we found that using a stronger judge results in a roughly uniform lift across our evaluation set. With Opus 5.5 as the judge model, the score lift was about 0.09 across the board.
 
-## In summary: {#in-summary .unnumbered}
+In summary:
 
 - our descriptions beat every open model we evaluated and approach the best-source models for a fraction of the cost;
 

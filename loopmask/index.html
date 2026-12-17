@@ -533,8 +533,11 @@ the agent’s circuits are far smaller (5.9% of the model’s edges and
 Pruning and 46.6% and 100% for EAP-IG; Figure <a
 href="#fig:size_vs_accuracy">2</a>). However, the agent does only
 marginally better than the LoopMask script, finding circuits that are
-12% sparser: the script has a score of 0.534 and keeps 5.6% of the edges
-and 35.8% of the nodes.</p>
+12% sparser: LoopMask has a score of 0.534 and keeps 5.6% of the edges
+and 35.8% of the nodes. Note that LoopMask finds circuits with slightly
+fewer edges, but because the agent finds circuits with slightly fewer
+nodes and passes the accuracy floor more often, the agent’s circuits
+achieve higher sparsity scores.</p>
 <div class="claimbox">
 <p>Among circuits that pass the accuracy floor, agents and LoopMask find
 circuits that are 71% and 53% sparser, respectively, than those of Edge
@@ -575,21 +578,23 @@ every model’s mean score against its cost per run (A) and its release
 date (B).</p>
 <figure id="fig:price_and_release_score">
 <img src="images/price_and_release_score.svg"
-alt="Fable 5.2 and GPT-6.3 Astra top the price–score Pareto frontier curve, and Claude models’ best mean scores rose substantially from 0.331 to 0.598 over 2026. Each data point is a model’s mean score, rounded to two decimals. (A) Mean score against cost per run. The purple line and shading mark the price–score frontier. (B) Mean score against the model’s release date. The step line marks the best mean score to date. Open-weight models are months behind frontier models in score, and the model scores are increasing consistently over time." />
-<figcaption aria-hidden="true"><strong>Fable 5.2 and GPT-6.3 Astra top
-the price–score Pareto frontier curve, and Claude models’ best mean
-scores rose substantially from 0.331 to 0.598 over 2026.</strong> Each
-data point is a model’s mean score, rounded to two decimals.
-<strong>(A)</strong> Mean score against cost per run. The purple line
-and shading mark the price–score frontier. <strong>(B)</strong> Mean
-score against the model’s release date. The step line marks the best
-mean score to date. Open-weight models are months behind frontier models
-in score, and the model scores are increasing consistently over
-time.</figcaption>
+alt="Frontier Claude, GPT and Gemini models lead the price–score Pareto frontier curve, and Claude models’ best mean scores rose substantially from 0.331 to 0.598 over 2026. Each data point is a model’s mean score, rounded to two decimals. (A) Mean score against cost per run. The purple line and shading mark the price–score frontier. (B) Mean score against the model’s release date. The step line marks the best mean score to date. Open-weight models are months behind frontier models in score, and the model scores are increasing consistently over time." />
+<figcaption aria-hidden="true"><strong>Frontier Claude, GPT and Gemini
+models lead the price–score Pareto frontier curve, and Claude models’
+best mean scores rose substantially from 0.331 to 0.598 over
+2026.</strong> Each data point is a model’s mean score, rounded to two
+decimals. <strong>(A)</strong> Mean score against cost per run. The
+purple line and shading mark the price–score frontier.
+<strong>(B)</strong> Mean score against the model’s release date. The
+step line marks the best mean score to date. Open-weight models are
+months behind frontier models in score, and the model scores are
+increasing consistently over time.</figcaption>
 </figure>
-<p><strong>GPT-6.1 Sol is the most cost-efficient agent.</strong>
-GPT-6.1 Sol leads the price–score frontier. At 1 hour, Fable 5.2 scores
-about the same as Opus 5.5, but it costs more.</p>
+<p><strong>GPT-6.1 Sol is the most cost-efficient agent.</strong> It
+scores the most per dollar: 0.567 at $2.32 per run. Fable 5.2, GPT-6.3
+Astra, Opus 5.5 and Gemini 4 Carbon score about the same (0.573 to
+0.604), but Fable 5.2 and GPT-6.3 Astra cost three to five times as much
+per run as Opus 5.5 and Gemini 4 Carbon.</p>
 <p><strong>Scores rose quickly across releases.</strong> The best Claude
 model’s mean score rose from 0.331 for Opus 4.7 in April 2026 to 0.598
 for Fable 5.2 in November 2026.</p>

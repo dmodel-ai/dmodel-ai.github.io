@@ -1,0 +1,27 @@
+input-file:
+  - blog_post.md
+number-sections: true
+toc: true
+standalone: true
+include-before-body:
+  - backbar.html
+output-file: index.html
+html-math-method:
+  method: katex
+css:
+  - pandoc.css
+  - sidenote.css
+  - toc-styles.css
+  - loopmask.css
+  - snip.css
+filters:
+  - citeproc
+variables:
+  toc-title: Contents
+  header-includes:
+    - "<script src=\"theme.js\"></script>"
+    - "<script src=\"toc-script.js\"></script>"
+    - "<script src=\"sidenotes.js\"></script>"
+    - "<script defer src=\"engine.js\"></script>"
+    - "<script defer src=\"snip.js\"></script>"
+    - "<script defer src=\"steplinks.js\"></script>"

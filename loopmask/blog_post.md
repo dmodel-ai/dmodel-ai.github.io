@@ -179,7 +179,7 @@ See Figure [3](#fig:price_and_release_score), which plots every model's mean sc
 
 ![**Frontier Claude, GPT and Gemini models lead the price--score Pareto frontier curve, and Claude models' best mean scores rose substantially from 0.331 to 0.598 over 2026.** Each data point is a model's mean score, rounded to two decimals. **(A)** Mean score against cost per run. The purple line and shading mark the price--score frontier. **(B)** Mean score against the model's release date. The step line marks the best mean score to date. Open-weight models are months behind frontier models in score, and the model scores are increasing consistently over time.](images/price_and_release_score.svg){#fig:price_and_release_score}
 
-**GPT-6.1 Sol is the most cost-efficient agent.** It scores the most per dollar: 0.567 at \$2.32 per run. Fable 5.2, GPT-6.3 Astra, Opus 5.5 and Gemini 4 Carbon score about the same (0.573 to 0.604), but Fable 5.2 and GPT-6.3 Astra cost three to five times as much per run as Opus 5.5 and Gemini 4 Carbon.
+**GPT-6.1 Sol is the most cost-efficient agent.** It scores 0.567 at just \$2.32 per run. Fable 5.2, GPT-6.3 Astra, Opus 5.5 and Gemini 4 Carbon score slightly higher (0.573 to 0.604), but they cost significantly more; Fable 5.2 and GPT-6.3 Astra in particular cost more than five times as much per run as GPT-6.1 Sol.
 
 **Scores rose quickly across releases.** The best Claude model's mean score rose from 0.331 for Opus 4.7 in April 2026 to 0.598 for Fable 5.2 in November 2026.
 

@@ -52,7 +52,7 @@
   <script src="sidenotes.js"></script>
   <script defer src="engine.js"></script>
   <script defer src="snip.js"></script>
-  <script defer src="steplinks.js"></script>
+  <script defer src="centerlinks.js"></script>
   <script defer=""
   src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -342,7 +342,7 @@ discovered.</figcaption>
 collapse the model to a simpler algorithm.</strong> The domain circuit
 is therefore responsible for implementing that simpler algorithm. For
 example, the Schmitt trigger (Figure <a
-href="#fig:circuit-classes">1</a>B) reads the input one digit at a time
+href="#fig:circuit-classes">1B</a>) reads the input one digit at a time
 and outputs the state of a latch: a digit ≤ 3 resets the latch to 0, a
 digit ≥ 6 sets it to 9, and the digits 4 and 5 leave it unchanged. A
 domain circuit on this model conditions on inputs with no 4 or 5. On
@@ -357,7 +357,7 @@ node to the residual stream across thousands of inputs)</strong>, and
 its accuracy is the share of these inputs on which all output digits are
 correct. The domain circuit that Opus 5.5 found for the Schmitt trigger
 uses under a tenth of the model’s nodes (see Figure <a
-href="#fig:circuit-classes">1</a>C).</p>
+href="#fig:circuit-classes">1C</a>).</p>
 <h1 data-number="4" id="agentic-circuit-discovery"><span
 class="header-section-number">4</span> Agentic Circuit Discovery</h1>
 <p>We give an autonomous frontier coding agent the weights of a trained

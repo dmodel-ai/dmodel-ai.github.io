@@ -24,4 +24,4 @@ variables:
     - "<script src=\"sidenotes.js\"></script>"
     - "<script defer src=\"engine.js\"></script>"
     - "<script defer src=\"snip.js\"></script>"
-    - "<script defer src=\"steplinks.js\"></script>"
+    - "<script defer src=\"centerlinks.js\"></script>"

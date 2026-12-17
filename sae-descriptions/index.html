@@ -249,9 +249,9 @@ at $0.0014 and $0.0026 per description, respectively.</p>
 understanding of its features. Take the example in <a
 href="#fig:neuronpedia-vs-ours">Figure 3</a>: Neuronpedia’s description
 identifies only the kind of content the feature fires on (“email
-addresses, file names, or version numbers”). Our model’s description
+addresses, file names, or version numbers”). Our model
 provides a fuller description (“identifiers, numbers, URLs, versions,
-timestamps and addresses”) and identifies that repetition is what
+timestamps and addresses”) and one that identifies that repetition is what
 triggers the feature (“Fires on later copies of a token/string repeated
 earlier in the document”).</p>
 <div id="fig:neuronpedia-vs-ours" class="sae-figure">
@@ -297,7 +297,7 @@ issue by scaling the data and designing more clever task curricula.</p>
 not substantially improve the model, but scaling to thousands does.</p>
 <p>Initially, we were concerned that the model might learn to write
 descriptions specific to the judge model at hand (GLM-5.3-Flash) instead
-of writing higher quality descriptions. To test this, we regraded
+of writing higher-quality descriptions. To test this, we regraded
 descriptions under different judge models of varying intelligence.</p>
 <p>Typically, we see that more intelligent models make stronger
 simulations, even from weaker descriptions, and that this shows up as a

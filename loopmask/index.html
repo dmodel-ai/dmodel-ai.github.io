@@ -653,6 +653,13 @@ plan to scale up CircuitBench with more problems from the other circuit
 classes, run LoopMask on larger models and on finer nodes such as SAE
 features, and test whether agents can also describe what each node of a
 circuit does.</p>
+<p><strong>Correction (December 17, 2026):</strong> We revised the
+numbers in this post in two ways. (a) When we say that method A’s
+circuits are X% sparser than method B’s, X is now <span
+class="math inline">1 - S_B / S_A</span>, where <span
+class="math inline">S_A</span> and <span class="math inline">S_B</span>
+are the two methods’ sparsity scores. (b) When we compare methods, we
+only consider circuits that pass the accuracy floor.</p>
 <h1 data-number="8" id="references"><span
 class="header-section-number">8</span> References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent"
